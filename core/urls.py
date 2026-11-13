@@ -6,9 +6,12 @@ from . import canal_views, gestion_derechos_views
 from . import conservacion_views
 from . import respaldo_views
 from . import auditoria_views
+from . import pdf_views
 
 
 urlpatterns = [
+    path("reportes/pdf/resumen/", pdf_views.reporte_pdf_resumen, name="reporte_pdf_resumen"),
+    path("reportes/pdf/detallado/", pdf_views.reporte_pdf_detallado, name="reporte_pdf_detallado"),
     path("auditoria/", auditoria_views.panel_auditoria, name="panel_auditoria"),
     path("auditoria/<int:pk>/", auditoria_views.detalle_auditoria, name="detalle_auditoria"),
     path("privacidad/respaldos/", respaldo_views.panel_respaldos, name="panel_respaldos"),

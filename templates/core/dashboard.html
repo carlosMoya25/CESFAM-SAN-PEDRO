@@ -1,9 +1,13 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}
 Dashboard | CESFAM San Pedro
 {% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard_reportes.css' %}">
+{% endblock %}
 
 {% block content %}
 
@@ -33,6 +37,13 @@ Dashboard | CESFAM San Pedro
     </p>
 
 </div>
+
+
+<!-- =========================================================
+     FILTRO (fecha y ubicación)
+     ========================================================= -->
+
+{% include "core/_filtro_reportes.html" %}
 
 
 <!-- =========================================================
@@ -85,7 +96,7 @@ Dashboard | CESFAM San Pedro
                 </div>
 
                 <div class="stat-number">
-                    {{ pendientes }}
+                    {{ ti.pendientes }}
                 </div>
 
                 <div class="stat-label">
@@ -127,7 +138,7 @@ Dashboard | CESFAM San Pedro
                     </div>
 
                     <div class="stat-number">
-                        {{ en_proceso }}
+                        {{ ti.en_proceso }}
                     </div>
 
                     <div class="stat-label">
@@ -169,7 +180,7 @@ Dashboard | CESFAM San Pedro
                         </div>
 
                         <div class="stat-number">
-                            {{ resueltos }}
+                            {{ ti.resueltos }}
                         </div>
 
                         <div class="stat-label">
@@ -211,11 +222,11 @@ Dashboard | CESFAM San Pedro
                             </div>
 
                             <div class="stat-number">
-                                {{ total_requerimientos }}
+                                {{ ti.total }}
                             </div>
 
                             <div class="stat-label">
-                                Requerimientos registrados
+                                Requerimientos del período
                             </div>
 
                         </div>
@@ -226,6 +237,28 @@ Dashboard | CESFAM San Pedro
 
                     </a>
 
+</div>
+
+
+<!-- Gráficos de solicitudes -->
+
+{{ ti.por_estado|json_script:"datos-ti-estado" }}
+
+<div class="reportes-chart-grid dashboard-actividad">
+    <div class="reportes-chart-card">
+        <h3>Solicitudes por estado</h3>
+        {% if ti.total %}
+        <div class="dashboard-dona">
+            <canvas id="grafico-ti-estado" role="img" aria-label="Solicitudes por estado"></canvas>
+        </div>
+        {% else %}
+        <p>Sin datos para los filtros seleccionados.</p>
+        {% endif %}
+    </div>
+    <div class="reportes-chart-card">
+        <h3>Solicitudes por semana</h3>
+        {% include "core/_actividad_semanal.html" with serie=ti.serie_semanal total=ti.total unidad="solicitudes" only %}
+    </div>
 </div>
 
 
@@ -274,7 +307,7 @@ Dashboard | CESFAM San Pedro
             </div>
 
             <div class="stat-number">
-                {{ total_articulos }}
+                {{ insumos.total_articulos }}
             </div>
 
             <div class="stat-label">
@@ -304,7 +337,7 @@ Dashboard | CESFAM San Pedro
             </div>
 
             <div class="stat-number">
-                {{ total_articulos }}
+                {{ insumos.total_articulos }}
             </div>
 
             <div class="stat-label">
@@ -338,7 +371,7 @@ Dashboard | CESFAM San Pedro
             </div>
 
             <div class="stat-number">
-                {{ stock_bajo }}
+                {{ insumos.total_stock_bajo }}
             </div>
 
             <div class="stat-label">
@@ -368,7 +401,7 @@ Dashboard | CESFAM San Pedro
             </div>
 
             <div class="stat-number">
-                {{ stock_bajo }}
+                {{ insumos.total_stock_bajo }}
             </div>
 
             <div class="stat-label">
@@ -383,31 +416,74 @@ Dashboard | CESFAM San Pedro
 
 </div>
 
+<div class="reportes-chart-card" style="margin-bottom: 24px;">
+    <h3>Artículos que necesitan re-stock</h3>
+    {% if insumos.stock_bajo %}
+    <ul class="reportes-mini-lista">
+        {% for fila in insumos.stock_bajo|slice:":6" %}
+        <li>
+            <span class="reportes-mini-etiqueta">
+                {{ fila.articulo.nombre }}
+                <span class="reportes-mini-sub">{{ fila.anexo.nombre }}</span>
+            </span>
+            <span class="pdf-badge media" style="background:var(--warning); color:#422006;">
+                {{ fila.cantidad }} / mín. {{ fila.articulo.stock_minimo }}
+            </span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="reportes-mini-vacio">No hay artículos bajo su stock mínimo.</p>
+    {% endif %}
+</div>
 
 
-{% if puede_gestionar_farmacia %}
+
+{% if farmacia %}
 <h2>Farmacia</h2>
 <div class="dashboard-grid">
     <a href="{% url 'farmacia:lista_medicamentos' %}" class="stat-card stat-info dashboard-link-card">
         <div class="stat-card-content">
             <div class="stat-label">Medicamentos activos</div>
-            <div class="stat-number">{{ total_medicamentos }}</div>
+            <div class="stat-number">{{ farmacia.total_medicamentos }}</div>
         </div>
     </a>
     <div class="stat-card stat-success">
         <div>
             <div class="stat-label">Unidades utilizables</div>
-            <div class="stat-number">{{ unidades_farmacia }}</div>
+            <div class="stat-number">{{ farmacia.unidades_utilizables }}</div>
             <div class="stat-label">Lotes activos y sin vencer</div>
         </div>
     </div>
     <div class="stat-card stat-danger">
         <div>
             <div class="stat-label">Lotes vencidos con existencias</div>
-            <div class="stat-number">{{ lotes_vencidos }}</div>
+            <div class="stat-number">{{ farmacia.total_vencidos }}</div>
         </div>
     </div>
 </div>
+
+<div class="reportes-chart-card" style="margin-bottom: 16px;">
+    <h3>Lotes que requieren revisión (próximos {{ farmacia.dias_alerta }} días)</h3>
+    {% if farmacia.lotes_por_vencer %}
+    <ul class="reportes-mini-lista">
+        {% for fila in farmacia.lotes_por_vencer|slice:":6" %}
+        <li>
+            <span class="reportes-mini-etiqueta">
+                {{ fila.lote.medicamento.articulo.nombre }}
+                <span class="reportes-mini-sub">Lote {{ fila.lote.numero_lote }} · {{ fila.anexo.nombre }}</span>
+            </span>
+            <span class="pdf-badge media" style="background:var(--warning); color:#422006;">
+                vence {{ fila.lote.fecha_vencimiento|date:"d/m/Y" }}
+            </span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="reportes-mini-vacio">No hay lotes por vencer en el rango de alerta configurado.</p>
+    {% endif %}
+</div>
+
 {% if stock_medicamentos_sin_lote and user.is_superuser %}
 <div class="card" role="alert">
     Hay existencias de medicamentos registradas en inventario general sin lote.
@@ -416,6 +492,14 @@ Dashboard | CESFAM San Pedro
 {% endif %}
 
 {% endif %}
+
+
+<!-- =========================================================
+     REPORTES (paneles de detalle + PDF institucionales)
+     ========================================================= -->
+
+{% include "core/_acciones_reportes.html" %}
+
 
 <!-- =========================================================
      ACCESOS RÁPIDOS
@@ -576,4 +660,15 @@ Dashboard | CESFAM San Pedro
 
 </div>
 
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/charts_reportes.js' %}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        ReportesCharts.donut("grafico-ti-estado", "datos-ti-estado");
+    });
+</script>
 {% endblock %}

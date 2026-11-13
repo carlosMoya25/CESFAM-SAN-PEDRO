@@ -1,10 +1,11 @@
 
 from django.urls import path
-from . import views, importacion_views, traslados
+from . import views, importacion_views, traslados, reportes_views
 
 app_name = "farmacia"
 
 urlpatterns = [
+    path("reportes/", reportes_views.panel_reportes, name="reportes"),
     path("pendientes/", views.pendientes_conciliacion, name="pendientes_conciliacion"),
     path("importar/", importacion_views.importar_csv, name="importar_csv"),
     path("importar/plantilla/", importacion_views.plantilla_csv, name="plantilla_csv"),

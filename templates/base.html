@@ -80,6 +80,11 @@
                             <span>Panel Técnico</span>
                         </a>
 
+                        <a href="{% url 'panel_reportes_ti' %}" class="sidebar-link"{% if request.resolver_match.url_name == 'panel_reportes_ti' %} aria-current="page"{% endif %}>
+                            <span class="sidebar-icon">☷</span>
+                            <span>Reportes TI</span>
+                        </a>
+
                     {% endif %}
 
 
@@ -92,6 +97,11 @@
                         <a href="{% url 'panel_tecnico' %}" class="sidebar-link">
                             <span class="sidebar-icon">⚙</span>
                             <span>Panel Técnico</span>
+                        </a>
+
+                        <a href="{% url 'panel_reportes_ti' %}" class="sidebar-link"{% if request.resolver_match.url_name == 'panel_reportes_ti' %} aria-current="page"{% endif %}>
+                            <span class="sidebar-icon">☷</span>
+                            <span>Reportes TI</span>
                         </a>
 
                         <!-- NUEVO PANEL DE ADMINISTRACIÓN -->
@@ -193,7 +203,7 @@
             <header class="topbar">
 
                 <div class="topbar-title">
-                    SIGRI
+                    <img src="{% static 'img/sigri.png' %}" alt="SIGRI" width="144" height="35">
                 </div>
 
 
@@ -298,6 +308,8 @@
         </div>
 
     </div>
+
+    {% block extra_js %}{% endblock %}
 
 </body>
 

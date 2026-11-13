@@ -4675,3 +4675,152 @@ textarea {
 
 .inv-formulario { max-width: 780px; }
 .inv-campo input[type="checkbox"] { width: auto; min-height: auto; }
+
+/* =========================================================
+
+   REPORTES (vista general, soporte TI, insumos y farmacia)
+
+   ========================================================= */
+
+.reportes-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 10px;
+}
+
+.reportes-filtro-campo {
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+}
+
+.reportes-filtro-campo-ancho {
+    min-width: 220px;
+    flex: 1 1 220px;
+}
+
+.reportes-filtro-campo label {
+    margin-bottom: 4px;
+    font-size: 12.5px;
+}
+
+.reportes-filtro-acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.reportes-filtro-errores {
+    flex-basis: 100%;
+    color: var(--danger);
+    font-size: 13px;
+}
+
+.reportes-rango-activo {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin: 0 0 20px 2px;
+}
+
+.reportes-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.reportes-chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+}
+
+.reportes-chart-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.reportes-chart-card canvas {
+    max-height: 240px;
+}
+
+.reportes-pdf-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.reportes-mini-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.reportes-mini-lista li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+}
+
+.reportes-mini-lista li:last-child {
+    border-bottom: none;
+}
+
+.reportes-mini-lista .reportes-mini-etiqueta {
+    color: var(--text);
+}
+
+.reportes-mini-lista .reportes-mini-sub {
+    color: var(--text-muted);
+    font-size: 12px;
+    display: block;
+}
+
+.reportes-mini-vacio {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    padding: 10px 0;
+}
+
+.reportes-semanas {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.reportes-semanas caption {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.reportes-semanas th,
+.reportes-semanas td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.reportes-semanas th:first-child {
+    white-space: nowrap;
+}
+
+.reportes-semana-total {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reportes-semana-total meter {
+    width: 100%;
+}

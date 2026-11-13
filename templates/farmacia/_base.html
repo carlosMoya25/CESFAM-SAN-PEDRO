@@ -19,5 +19,6 @@
     <a href="{% url 'farmacia:lista_medicamentos' %}{% if navegacion_query %}?{{ navegacion_query }}{% endif %}"{% if request.resolver_match.url_name == 'lista_medicamentos' or request.resolver_match.url_name == 'detalle_medicamento' %} aria-current="page"{% endif %}>Medicamentos</a>
     <a href="{% url 'farmacia:pendientes_conciliacion' %}"{% if request.resolver_match.url_name == 'pendientes_conciliacion' %} aria-current="page"{% endif %}>Pendientes de conciliación</a>
     <a href="{% url 'farmacia:historial' %}{% if navegacion_query %}?{{ navegacion_query }}{% endif %}"{% if request.resolver_match.url_name == 'historial' %} aria-current="page"{% endif %}>Historial</a>
+    <a href="{% url 'farmacia:reportes' %}"{% if request.resolver_match.url_name == 'reportes' %} aria-current="page"{% endif %}>Reportes</a>
 </nav>
 {% endblock %}

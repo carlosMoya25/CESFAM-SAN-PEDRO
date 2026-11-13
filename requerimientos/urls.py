@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views
+from . import reportes_views
 
 
 urlpatterns = [
@@ -26,6 +27,12 @@ urlpatterns = [
         "tecnico/",
         views.panel_tecnico,
         name="panel_tecnico",
+    ),
+
+    path(
+        "tecnico/reportes/",
+        reportes_views.panel_reportes,
+        name="panel_reportes_ti",
     ),
 
     path(

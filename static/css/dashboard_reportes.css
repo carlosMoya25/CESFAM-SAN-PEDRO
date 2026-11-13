@@ -1,0 +1,28 @@
+.dashboard-actividad {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.dashboard-actividad .reportes-chart-card {
+    min-width: 0;
+}
+
+.dashboard-dona {
+    width: min(100%, 240px);
+    margin-inline: auto;
+}
+
+.dashboard-dona canvas {
+    max-width: 100%;
+}
+
+.dashboard-barras {
+    width: min(100%, 440px);
+    margin-inline: auto;
+}
+
+.dashboard-barras canvas {
+    max-width: 100%;
+}

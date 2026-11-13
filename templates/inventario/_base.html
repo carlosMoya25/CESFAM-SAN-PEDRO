@@ -32,6 +32,7 @@
         <a href="{% url 'inventario:historial' %}">Historial</a>
         <a href="{% url 'inventario:articulos' %}"{% if request.resolver_match.url_name == 'articulos' %} aria-current="page"{% endif %}>Artículos</a>
         <a href="{% url 'inventario:categorias' %}"{% if request.resolver_match.url_name == 'categorias' %} aria-current="page"{% endif %}>Categorías</a>
+        <a href="{% url 'inventario:reportes' %}"{% if request.resolver_match.url_name == 'reportes' %} aria-current="page"{% endif %}>Reportes</a>
     </nav>
     {% endblock %}
     {% block inventory_body %}{% endblock %}
