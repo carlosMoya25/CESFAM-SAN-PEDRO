@@ -224,6 +224,10 @@ AXES_LOCKOUT_TEMPLATE = "registration/locked_out.html"
 # SEGURIDAD DE SESIONES
 # ==========================================================
 
+# Producción requiere HTTPS; DEBUG=True permite desarrollo local por HTTP.
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+
 # Expirar tras 15 minutos sin solicitudes del usuario.
 SESSION_COOKIE_AGE = 15 * 60
 

@@ -62,3 +62,15 @@ local_settings.py
 *.swp
 *.swo
 *~
+
+# Artefactos y planes auxiliares de skills
+/.archify/
+/docs/superpowers/
+
+# Duplicados de entregables (conservar los originales organizados)
+/FASE 1/EVIDENCIAS INDIVIDUALES/MOYA_CARLOS_Autoevaluaci#U00f3n Fase 1.docx
+/FASE 1/EVIDENCIAS INDIVIDUALES/MOYA_CARLOS_Autoevaluacio#U0301n Fase 1.docx
+/FASE 2/Informe_Final_SIGRI_Capstone.docx
+/FASE 2/Evidencias_SIGRI_Descripciones.docx
+/FASE 2/2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT.docx
+/FASE 2/2.4_Desarrollo_Proyecto_APT_SIGRI_Actualizado.docx
