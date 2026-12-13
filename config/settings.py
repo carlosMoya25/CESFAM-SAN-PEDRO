@@ -197,10 +197,10 @@ AUTHENTICATION_BACKENDS = [
 # ==========================================================
 
 # Máximo de intentos fallidos
-AXES_FAILURE_LIMIT = 2
+AXES_FAILURE_LIMIT = 3
 
 # Bloqueo temporal de 15 minutos
-AXES_COOLOFF_TIME = timedelta(minutes=1)
+AXES_COOLOFF_TIME = timedelta(minutes=15)
 
 # Reiniciar contador después de un login correcto
 AXES_RESET_ON_SUCCESS = True

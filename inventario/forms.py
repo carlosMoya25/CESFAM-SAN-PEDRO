@@ -1,6 +1,7 @@
 from django import forms
 
 from organizacion.models import Anexo
+from organizacion.forms import NombreOrganizacionMixin
 
 from .models import Articulo, CategoriaArticulo, StockAnexo
 
@@ -181,9 +182,10 @@ class RecursoRequerimientoForm(forms.Form):
         label="Cantidad",
     )
 
-class CategoriaArticuloForm(forms.ModelForm):
+class CategoriaArticuloForm(NombreOrganizacionMixin, forms.ModelForm):
     class Meta:
         model = CategoriaArticulo
+        labels = {"nombre": "Nombre", "descripcion": "Descripción"}
         fields = [
             "nombre",
             "descripcion",

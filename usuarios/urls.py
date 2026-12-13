@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views, clave_views
+from . import views, clave_views, catalogos_views
 from .desvinculacion_views import desvincular_usuario
 
 
@@ -76,3 +76,17 @@ urlpatterns = [
     ),
 
 ]
+
+for tipo in catalogos_views.CATALOGOS:
+    urlpatterns += [
+        path(f"administracion/{tipo}/", catalogos_views.catalogo,
+             {"tipo": tipo}, name=f"lista_{tipo}"),
+        path(f"administracion/{tipo}/nuevo/", catalogos_views.catalogo,
+             {"tipo": tipo, "accion": "crear"}, name=f"crear_{tipo}"),
+        path(f"administracion/{tipo}/<int:pk>/editar/", catalogos_views.catalogo,
+             {"tipo": tipo, "accion": "editar"}, name=f"editar_{tipo}"),
+        path(f"administracion/{tipo}/<int:pk>/eliminar/", catalogos_views.catalogo,
+             {"tipo": tipo, "accion": "eliminar"}, name=f"eliminar_{tipo}"),
+        path(f"administracion/{tipo}/<int:pk>/reactivar/", catalogos_views.catalogo,
+             {"tipo": tipo, "accion": "reactivar"}, name=f"reactivar_{tipo}"),
+    ]

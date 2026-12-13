@@ -1,0 +1,31 @@
+{% extends "usuarios/administracion/catalogos/base.html" %}
+{% block catalogo_body %}
+<div class="admin-section-header">
+    <div><h2>{% if tipo == 'categorias' %}Categorías de artículos{% else %}{{ titulo }}{% endif %}</h2>
+    <p>{% if tipo == 'categorias' %}Organiza los artículos del inventario.{% elif tipo == 'departamentos' %}Administra las áreas de trabajo de la organización.{% else %}Administra los establecimientos y anexos del inventario.{% endif %}</p></div>
+    <a href="{{ crear_url }}" class="btn btn-primary">+ {% if tipo == 'departamentos' %}Nuevo{% else %}Nueva{% endif %} {{ singular }}</a>
+</div>
+<form method="get" class="admin-filters">
+    <div class="admin-search"><label for="catalogo-buscar">Buscar {{ singular }}</label><input id="catalogo-buscar" type="search" name="q" value="{{ busqueda }}" placeholder="Nombre o descripción"></div>
+    <div><label for="catalogo-estado">Estado</label><select id="catalogo-estado" name="estado"><option value="">Todos los estados</option><option value="activo"{% if estado == 'activo' %} selected{% endif %}>Activos</option><option value="inactivo"{% if estado == 'inactivo' %} selected{% endif %}>Inactivos</option></select></div>
+    <button class="btn btn-secondary" type="submit">Filtrar</button>
+    {% if busqueda or estado %}<a class="inventory-text-link" href="{{ lista_url }}">Limpiar</a>{% endif %}
+</form>
+<div class="inventory-table-shell"><div class="inventory-table-scroll"><table class="inventory-table">
+    <caption class="inventory-sr-only">Listado de {{ titulo|lower }}</caption>
+    <thead><tr><th scope="col">Nombre</th><th scope="col">{% if tipo == 'ubicaciones' %}Tipo / Dirección{% else %}Descripción{% endif %}</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+    <tbody>{% for fila in filas %}{% with registro=fila.registro %}
+    <tr><td><strong>{{ registro.nombre }}</strong></td><td>{% if tipo == 'ubicaciones' %}{{ registro.get_tipo_display }}<br><span class="inventory-description">{{ registro.direccion|default:"Sin dirección" }}</span>{% else %}{{ registro.descripcion|default:"Sin descripción" }}{% endif %}</td>
+    <td><span class="inventory-badge {% if registro.activo %}inventory-badge-success{% else %}inventory-badge-neutral{% endif %}">{% if registro.activo %}Activo{% else %}Inactivo{% endif %}</span></td>
+    <td><div class="admin-catalog-actions"><a class="btn btn-secondary" href="{{ fila.editar_url }}" aria-label="Editar {{ registro.nombre }}">Editar</a>
+    {% if registro.activo %}<a class="btn admin-catalog-delete" href="{{ fila.eliminar_url }}" aria-label="Eliminar o desactivar {{ registro.nombre }}">Eliminar</a>
+    {% else %}<form method="post" action="{{ fila.reactivar_url }}">{% csrf_token %}<button class="btn btn-secondary" type="submit" aria-label="Reactivar {{ registro.nombre }}">Reactivar</button></form>{% endif %}</div></td></tr>
+    {% endwith %}{% empty %}<tr><td colspan="4" class="inventory-empty">No hay registros que coincidan con los filtros.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+<div class="inventory-pagination"><span>{{ pagina.paginator.count }} registro{{ pagina.paginator.count|pluralize:"s" }}</span><div class="admin-catalog-actions">
+    {% if pagina.has_previous %}<a href="?q={{ busqueda|urlencode }}&amp;estado={{ estado|urlencode }}&amp;page={{ pagina.previous_page_number }}">Anterior</a>{% endif %}
+    <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+    {% if pagina.has_next %}<a href="?q={{ busqueda|urlencode }}&amp;estado={{ estado|urlencode }}&amp;page={{ pagina.next_page_number }}">Siguiente</a>{% endif %}
+</div></div>
+<p class="admin-catalog-help">Los registros en uso se desactivan para conservar sus datos e historial.</p>
+{% endblock %}

@@ -1,0 +1,68 @@
+RESULTADOS DE PRUEBAS Y COBERTURA DE SIGRI
+Fecha: 2026-12-05T15:55:11.608915-03:00
+Rama: main
+Commit base: 9f9029a7ca9d79d7eb7884ab7f3aa2ca15e5f1f8
+Estado: EJECUCIÓN FINALIZADA CON ERRORES
+
+Entorno: Python 3.12.13, Django 5.2.17, Coverage 7.18.0, MySQL 26.7.0 local temporal.
+La instancia usó socket exclusivo y no abrió puertos TCP. La configuración QA no carga .env.
+Django creó test_sigri_qa y la eliminó al finalizar. El servidor temporal se apagó después.
+El árbol tenía cambios documentales sin commit. Se conserva su estado y hashes de fuentes Python en el JSON.
+
+Pruebas ejecutadas: 309
+Aprobadas: 298
+Con error: 11
+Fallos de aserción reportados: 0
+Omitidas: 0
+Tiempo del runner Django: 11.981 segundos
+Tiempo total de preparación y ejecución instrumentada: 22.421 segundos
+Código de salida: 1 (la suite no está aprobada)
+
+COBERTURA DE SENTENCIAS
+Cobertura: 86,06 % (4.846 de 5.631 sentencias); 785 sin ejecutar.
+Ámbito: usuarios, requerimientos, inventario, farmacia, organizacion, core y config.
+Se excluyen migraciones y archivos/carpetas de pruebas, incluidos test_*.py.
+No es una medición de cobertura de ramas ni certifica que el sistema esté libre de defectos.
+La cobertura corresponde a esta ejecución con errores; no a una suite completamente aprobada.
+
+COBERTURA POR APLICACIÓN
+config: 89.33 % (67/75)
+core: 86.75 % (1965/2265)
+farmacia: 89.07 % (1401/1573)
+inventario: 87.85 % (571/650)
+organizacion: 95.77 % (68/71)
+requerimientos: 67.05 % (234/349)
+usuarios: 83.33 % (540/648)
+
+ERRORES REGISTRADOS
+test_bloqueo_exclusivo_e_interrupcion_no_se_presenta_como_exito (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_bloqueo_exclusivo_e_interrupcion_no_se_presenta_como_exito)
+test_descarga_cifrada_con_manifiesto_y_historial_para_tecnico (core.test_respaldos.RespaldosTests.test_descarga_cifrada_con_manifiesto_y_historial_para_tecnico)
+test_descarga_requiere_csrf (core.test_respaldos.RespaldosTests.test_descarga_requiere_csrf)
+test_fallo_o_volcado_incompleto_no_deja_copia_parcial (core.test_respaldos.RespaldosTests.test_fallo_o_volcado_incompleto_no_deja_copia_parcial)
+test_no_declara_exito_si_no_se_retira_el_contenedor_de_restauracion (core.test_respaldos.RespaldosTests.test_no_declara_exito_si_no_se_retira_el_contenedor_de_restauracion)
+test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla (core.test_respaldos.RespaldosTests.test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla)
+test_panel_solo_administradores_no_expone_archivos_ni_clave (core.test_respaldos.RespaldosTests.test_panel_solo_administradores_no_expone_archivos_ni_clave)
+test_prueba_se_aisla_y_registra_importacion_y_recuentos (core.test_respaldos.RespaldosTests.test_prueba_se_aisla_y_registra_importacion_y_recuentos)
+test_recuentos_incorrectos_no_marcan_copia_verificada (core.test_respaldos.RespaldosTests.test_recuentos_incorrectos_no_marcan_copia_verificada)
+test_usuario_comun_no_puede_descargar_ni_ver_historial (core.test_respaldos.RespaldosTests.test_usuario_comun_no_puede_descargar_ni_ver_historial)
+test_panel_separa_saldos_y_advierte_existencias_antiguas (inventario.tests.SeparacionFarmaciaTests.test_panel_separa_saldos_y_advierte_existencias_antiguas)
+
+Observaciones de las trazas: diez errores pertenecen a programación/operaciones de respaldos.
+El primero muestra una asignación de MagicMock a una relación que exige RespaldoBase.
+Otros muestran transacciones inválidas y errores de conexión MySQL. No se atribuyen todos a una misma causa sin diagnóstico adicional.
+El error de inventario corresponde a KeyError: total_articulos en inventario/tests.py:111.
+No se corrigió código ni se omitieron pruebas para mejorar el resultado.
+
+LÍMITES
+No se ejecutaron pruebas contra el VPS ni contra la base del CESFAM.
+La versión MySQL local no se ha cotejado con la versión exacta de producción.
+Esta ejecución no incluye pruebas manuales, navegador, ZAP ni la suite JavaScript.
+El resultado histórico 307/308 informado por el docente no se reemplaza ni se presenta como resultado actual.
+
+ARCHIVOS
+Pruebas_Automatizadas.txt: nombres, migraciones, resultados y trazas completas.
+Cobertura.txt: cobertura por archivo y líneas no ejecutadas.
+Cobertura_HTML/index.html: informe navegable.
+Cobertura.json y Cobertura.xml: resultados procesables.
+Entorno_y_resultado.json: versiones, comandos, estado Git y hashes.
+configuracion_qa.py: configuración aislada utilizada.

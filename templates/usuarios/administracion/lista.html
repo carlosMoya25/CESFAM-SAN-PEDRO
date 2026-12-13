@@ -35,21 +35,23 @@ Usuarios | SIGRI
 </div>
 
 
+{% include "usuarios/administracion/_tabs.html" %}
+
 <div class="card">
 
 
     <!-- BUSCADOR / FILTROS -->
 
-    <form method="get" class="admin-filters">
+    <form method="get" class="admin-filters admin-user-filters">
 
         <div class="admin-search">
 
-            <input type="search" name="q" value="{{ busqueda }}" placeholder="Buscar por nombre o correo...">
+            <input type="search" name="q" value="{{ busqueda }}" placeholder="Buscar por nombre o correo..." aria-label="Buscar por nombre o correo">
 
         </div>
 
 
-        <select name="rol">
+        <select name="rol" aria-label="Rol">
 
             <option value="">
                 Todos los roles
@@ -66,7 +68,7 @@ Usuarios | SIGRI
         </select>
 
 
-        <select name="estado">
+        <select name="estado" aria-label="Estado">
 
             <option value="">
                 Todos los estados

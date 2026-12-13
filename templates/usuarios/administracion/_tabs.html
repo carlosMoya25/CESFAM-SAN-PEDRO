@@ -1,0 +1,7 @@
+<nav class="admin-catalog-tabs" aria-label="Secciones de administración">
+    <a href="{% url 'usuarios:lista_usuarios' %}"{% if not tipo %} aria-current="page"{% endif %}>Usuarios</a>
+    <a href="{% url 'usuarios:lista_categorias' %}"{% if tipo == 'categorias' %} aria-current="page"{% endif %}>Categorías</a>
+    <a href="{% url 'usuarios:lista_departamentos' %}"{% if tipo == 'departamentos' %} aria-current="page"{% endif %}>Departamentos</a>
+    <a href="{% url 'usuarios:lista_ubicaciones' %}"{% if tipo == 'ubicaciones' %} aria-current="page"{% endif %}>Ubicaciones</a>
+    <a href="{% url 'usuarios:historial_administracion' %}"{% if tipo == 'historial' %} aria-current="page"{% endif %}>Historial administrativo</a>
+</nav>

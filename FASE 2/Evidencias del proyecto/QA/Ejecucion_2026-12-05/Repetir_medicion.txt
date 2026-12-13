@@ -1,0 +1,24 @@
+REPETIR LA MEDICIÓN
+
+Desde la raíz de Ivania: source .venv/bin/activate
+Instalar la herramienta: python -m pip install coverage==7.18.0
+
+Se requiere una instancia MySQL temporal independiente, iniciada sin TCP, con socket bajo /private/tmp/sigri-qa-.
+No usar el MySQL del VPS ni sus credenciales. La configuración rechaza otros sockets y no carga .env.
+Antes de repetir, copiar la evidencia actual a otra carpeta para conservar el registro histórico.
+
+Exportar la ruta real del socket temporal:
+export SIGRI_QA_SOCKET="/private/tmp/sigri-qa-NUEVA/qa.sock"
+export DJANGO_SETTINGS_MODULE=configuracion_qa
+export PYTHONPATH="$PWD/Evidencias del proyecto/QA/Ejecucion_2026-12-05:$PWD"
+export COVERAGE_FILE="$PWD/Evidencias del proyecto/QA/Ejecucion_2026-12-05/.coverage"
+set -o pipefail
+
+python -m coverage run --source=usuarios,requerimientos,inventario,farmacia,organizacion,core,config --omit="*/migrations/*,*/tests.py,*/test_*.py,*/tests/*,*/js_tests/*" manage.py test --verbosity=2 --noinput 2>&1 | tee "Evidencias del proyecto/QA/Ejecucion_2026-12-05/Pruebas_Automatizadas.txt"
+
+Guardar el código de salida de la ejecución antes de lanzar otros comandos. Aunque la suite falle, se pueden generar los informes; eso no cambia el resultado fallido.
+
+python -m coverage report -m > "Evidencias del proyecto/QA/Ejecucion_2026-12-05/Cobertura.txt"
+python -m coverage html -d "Evidencias del proyecto/QA/Ejecucion_2026-12-05/Cobertura_HTML"
+
+Django elimina su base de pruebas al terminar. Apagar también la instancia MySQL temporal.

@@ -1,0 +1,8 @@
+{% extends "usuarios/administracion/catalogos/base.html" %}
+{% block catalogo_body %}
+<h2>{% if en_uso %}Desactivar{% else %}Eliminar{% endif %} {{ singular }}</h2>
+<p><strong>{{ registro.nombre }}</strong></p>
+{% if en_uso %}<p>Este registro está en uso. Se desactivará para conservar los usuarios, existencias e historial asociados. Podrás reactivarlo desde el listado.</p>
+{% else %}<p>Este registro no tiene datos asociados. Se eliminará permanentemente.</p>{% endif %}
+<form method="post">{% csrf_token %}<div class="inventory-form-actions"><a href="{{ lista_url }}" class="btn btn-secondary">Cancelar</a><button type="submit" class="btn btn-danger">Confirmar {% if en_uso %}desactivación{% else %}eliminación{% endif %}</button></div></form>
+{% endblock %}

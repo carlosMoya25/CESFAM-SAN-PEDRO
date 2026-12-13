@@ -1,0 +1,116 @@
+Name                                                                 Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------------------------
+config/__init__.py                                                       0      0   100%
+config/asgi.py                                                           4      4     0%   10-16
+config/settings.py                                                      60      0   100%
+config/urls.py                                                           7      0   100%
+config/wsgi.py                                                           4      4     0%   10-16
+core/__init__.py                                                         0      0   100%
+core/admin.py                                                           31      0   100%
+core/apps.py                                                             7      0   100%
+core/auditoria.py                                                       55      0   100%
+core/auditoria_forms.py                                                 22      2    91%   27, 29
+core/auditoria_middleware.py                                            37      1    97%   21
+core/auditoria_signals.py                                               95      6    94%   78, 128-130, 159-160
+core/auditoria_views.py                                                 42      1    98%   48
+core/canal_forms.py                                                     29      0   100%
+core/canal_privacidad.py                                                72      3    96%   56, 61, 85
+core/canal_views.py                                                     50     11    78%   39-40, 42-43, 47-54
+core/conservacion.py                                                    84      3    96%   41, 52, 89
+core/conservacion_forms.py                                              10      1    90%   16
+core/conservacion_views.py                                              63      7    89%   43-45, 62-65
+core/derechos_forms.py                                                  20      0   100%
+core/derechos_services.py                                               79      5    94%   16, 30, 48, 75, 83
+core/derechos_views.py                                                  66      3    95%   79-81
+core/errores.py                                                         57      3    95%   30-31, 87
+core/gestion_derechos_views.py                                          48      5    90%   27, 44, 50-52
+core/logging.py                                                         28      2    93%   28-29
+core/management/__init__.py                                              0      0   100%
+core/management/commands/__init__.py                                     0      0   100%
+core/management/commands/crear_respaldo.py                              16      2    88%   19-20
+core/management/commands/ejecutar_respaldos_programados.py              30     30     0%   1-35
+core/management/commands/verificar_respaldo.py                          16     16     0%   1-20
+core/middleware.py                                                      26      4    85%   58-67
+core/models.py                                                         234      0   100%
+core/pdf_utils.py                                                       25     18    28%   16-28, 33-53
+core/pdf_views.py                                                       43     30    30%   19-45, 50-52, 57-69, 74-84
+core/privacidad.py                                                       9      0   100%
+core/privacidad_forms.py                                                 9      0   100%
+core/privacidad_services.py                                             26      3    88%   12, 15, 17
+core/privacidad_views.py                                                68      0   100%
+core/reportes.py                                                        84      7    92%   52-58, 80, 129, 141, 178, 195
+core/reportes_forms.py                                                  31     15    52%   32-36, 43-54, 59
+core/respaldo_crypto.py                                                110     11    90%   23, 26, 40, 56-57, 60-61, 68, 90, 102, 132
+core/respaldo_forms.py                                                  49      0   100%
+core/respaldo_politica.py                                               68      2    97%   48, 55
+core/respaldo_programacion.py                                          157     17    89%   30, 71, 79, 90-91, 93, 95, 123-132, 140, 149, 151
+core/respaldo_views.py                                                 139     12    91%   70, 117, 130, 143, 166-168, 175-179
+core/respaldos.py                                                      199     80    60%   30-46, 64, 82-87, 120, 122, 129, 137, 139, 161-165, 169-176, 186-223, 228-232, 238, 242
+core/urls.py                                                            10      0   100%
+core/views.py                                                           21      0   100%
+farmacia/__init__.py                                                     0      0   100%
+farmacia/admin.py                                                       75      4    95%   24-29, 85
+farmacia/apps.py                                                         4      0   100%
+farmacia/bodega.py                                                      10      0   100%
+farmacia/centralizacion.py                                              70      2    97%   102, 104
+farmacia/decorators.py                                                  12      0   100%
+farmacia/filters.py                                                     73      1    99%   89
+farmacia/forms.py                                                      157      6    96%   61, 100, 169, 187, 195, 308
+farmacia/importacion.py                                                306     25    92%   45, 86, 88-90, 121, 131, 137, 143, 221, 223, 225, 227, 231, 233, 269, 275, 284, 286, 304, 310-311, 342, 344-345
+farmacia/importacion_views.py                                           89      7    92%   57, 68-70, 75-76, 108
+farmacia/management/__init__.py                                          0      0   100%
+farmacia/management/commands/__init__.py                                 0      0   100%
+farmacia/management/commands/centralizar_farmacia.py                    36     13    64%   37-51
+farmacia/management/commands/regularizar_medicamentos_generales.py      35     35     0%   1-43
+farmacia/models.py                                                     145      7    95%   57, 90, 130, 203, 235, 296, 310
+farmacia/registro.py                                                    50      0   100%
+farmacia/regularizacion_general.py                                      66      3    95%   53, 81, 85
+farmacia/reportes_views.py                                              19     11    42%   15-36
+farmacia/services.py                                                   167     31    81%   41, 49, 54, 59, 69-70, 76, 85, 87, 89, 102, 107, 128, 169, 190, 195, 198-199, 219, 259, 263, 266-267, 271, 274, 304-305, 308, 310, 317, 326
+farmacia/traslados.py                                                   73      6    92%   41-42, 92-95
+farmacia/trazabilidad.py                                                 8      0   100%
+farmacia/urls.py                                                         4      0   100%
+farmacia/views.py                                                      174     21    88%   122-124, 155-157, 198-211, 247-249, 303-308, 316
+inventario/__init__.py                                                   0      0   100%
+inventario/admin.py                                                     67      0   100%
+inventario/apps.py                                                       4      0   100%
+inventario/filters.py                                                   77      1    99%   76
+inventario/forms.py                                                     91      2    98%   17, 254
+inventario/models.py                                                    89      0   100%
+inventario/organizacion_views.py                                        26      0   100%
+inventario/reportes_views.py                                            23     13    43%   16-42
+inventario/services.py                                                 103     24    77%   31-32, 42, 79, 86-87, 92, 131, 134, 143-144, 149, 196, 201, 206, 217, 246, 265, 270, 275, 285, 294-295, 301
+inventario/urls.py                                                       4      0   100%
+inventario/views.py                                                    166     39    77%   94-96, 147-152, 169-172, 187-203, 228-242, 255, 260-265
+organizacion/__init__.py                                                 0      0   100%
+organizacion/admin.py                                                   12      0   100%
+organizacion/apps.py                                                     4      0   100%
+organizacion/forms.py                                                   23      1    96%   11
+organizacion/models.py                                                  31      1    97%   64
+organizacion/views.py                                                    1      1     0%   1
+requerimientos/__init__.py                                               0      0   100%
+requerimientos/admin.py                                                 37      0   100%
+requerimientos/apps.py                                                   4      0   100%
+requerimientos/forms.py                                                 11      0   100%
+requerimientos/models.py                                                67      0   100%
+requerimientos/reportes_views.py                                        22     12    45%   16-42
+requerimientos/urls.py                                                   4      0   100%
+requerimientos/views.py                                                204    103    50%   30-54, 72-84, 94-118, 184, 189, 197, 205-211, 214-220, 266, 324, 333-374, 387-427, 434, 443-504, 511, 520-565, 570-624
+usuarios/__init__.py                                                     0      0   100%
+usuarios/adapters.py                                                    38      9    76%   37, 46-52, 76-85
+usuarios/admin.py                                                       63     23    63%   16-17, 203-221, 228-243, 248-265
+usuarios/apps.py                                                         4      0   100%
+usuarios/clave_views.py                                                 78      2    97%   78, 93
+usuarios/claves.py                                                      41      0   100%
+usuarios/context_processors.py                                           3      0   100%
+usuarios/desvinculacion.py                                              44      3    93%   18, 20, 28
+usuarios/desvinculacion_views.py                                        36      3    92%   36-38
+usuarios/forms.py                                                       71      3    96%   120, 131-132
+usuarios/managers.py                                                    26      3    88%   11, 41, 46
+usuarios/middleware.py                                                  10      0   100%
+usuarios/models.py                                                      57      1    98%   171
+usuarios/urls.py                                                         5      0   100%
+usuarios/utils.py                                                       18      0   100%
+usuarios/views.py                                                      154     61    60%   43-98, 108-193, 205-230, 247-338, 452, 477, 512, 670, 673-674, 676, 691-703
+--------------------------------------------------------------------------------------------------
+TOTAL                                                                 5631    785    86%

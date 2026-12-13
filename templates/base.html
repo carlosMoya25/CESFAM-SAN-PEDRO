@@ -68,12 +68,8 @@
                      OPCIONES SEGÚN ROL
                      ================================================= -->
 
-                {% for grupo in user.groups.all %}
-
-
-                    <!-- TÉCNICO TI -->
-
-                    {% if grupo.name == "Técnico TI" %}
+                <!-- Acceso compartido por Administración y Técnico TI. -->
+                {% if puede_ver_auditoria %}
 
                         <a href="{% url 'panel_tecnico' %}" class="sidebar-link">
                             <span class="sidebar-icon">⚙</span>
@@ -88,21 +84,13 @@
                     {% endif %}
 
 
+                {% for grupo in user.groups.all %}
+
                     <!-- =================================================
                          ADMINISTRADOR
                          ================================================= -->
 
                     {% if grupo.name == "Administrador" %}
-
-                        <a href="{% url 'panel_tecnico' %}" class="sidebar-link">
-                            <span class="sidebar-icon">⚙</span>
-                            <span>Panel Técnico</span>
-                        </a>
-
-                        <a href="{% url 'panel_reportes_ti' %}" class="sidebar-link"{% if request.resolver_match.url_name == 'panel_reportes_ti' %} aria-current="page"{% endif %}>
-                            <span class="sidebar-icon">☷</span>
-                            <span>Reportes TI</span>
-                        </a>
 
                         <!-- NUEVO PANEL DE ADMINISTRACIÓN -->
 
