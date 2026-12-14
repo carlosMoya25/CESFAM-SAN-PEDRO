@@ -108,9 +108,10 @@ class SeparacionFarmaciaTests(TestCase):
         self.client.force_login(self.usuario)
         response = self.client.get(reverse("dashboard"))
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context["total_articulos"], 1)
-        self.assertEqual(response.context["unidades_farmacia"], 10)
-        self.assertEqual(response.context["lotes_vencidos"], 1)
+        # El dashboard cuenta existencias; el catálogo también incluye artículos sin registro de stock.
+        self.assertEqual(response.context["insumos"]["total_articulos"], 0)
+        self.assertEqual(response.context["farmacia"]["unidades_utilizables"], 10)
+        self.assertEqual(response.context["farmacia"]["total_vencidos"], 1)
         self.assertTrue(response.context["stock_medicamentos_sin_lote"])
         self.assertContains(response, "sin lote")
         panel = self.client.get(reverse("inventario:panel"))

@@ -1,0 +1,57 @@
+RESULTADOS DE PRUEBAS Y COBERTURA DE SIGRI — CORRECCIÓN QA
+Inicio: 2026-12-13T15:41:17.511246-03:00
+Fin: 2026-12-13T15:41:41.318083-03:00
+Commit base: 45f734e5dbc5c74d210f65bb9c3e2bc068b6ea4a
+Estado: SUITE APROBADA — CÓDIGO DE SALIDA 0
+Fuentes: commit base más correcciones locales; hashes en Entorno_y_resultado.json.
+
+COMPARACIÓN
+05/12/2026 (evidencia histórica): 309 pruebas, 298 aprobadas, 11 errores.
+13/12/2026 antes de corregir (reproducción MySQL): 331 pruebas, 320 aprobadas, 11 errores.
+13/12/2026 después de corregir: 332 pruebas, 332 aprobadas, 0 errores, 0 fallos, 0 omitidas.
+Los 11 métodos con errores históricos fueron ejecutados y ahora están APROBADOS.
+La nueva prueba adicional verifica exclusión y liberación del bloqueo entre dos conexiones MySQL reales.
+
+CAUSAS Y CORRECCIONES
+1. Programación: GET_LOCK permite reentrar en la misma conexión MySQL.
+   Se rechaza ese reingreso antes de solicitar el bloqueo, manteniendo la exclusión entre conexiones y su liberación ante error.
+   Evita iniciar otro respaldo desde una ejecución que ya posee el bloqueo.
+2. Descarga de respaldo: consumir streaming_content ya cierra la respuesta en el cliente de pruebas Django.
+   El cierre explícito adicional disparaba request_finished otra vez y cerraba la conexión transaccional MySQL.
+   Se sustituye por una aserción de que la respuesta ya está cerrada; se mantiene toda la validación del ZIP y su historial.
+   Este problema originaba nueve errores de RespaldosTests por propagación de la conexión inválida.
+3. Inventario: la prueba leía claves planas retiradas del dashboard.
+   Ahora comprueba los contextos insumos y farmacia, utilizados también por la plantilla.
+   El dashboard cuenta artículos con registro de existencias (0 en esta prueba);
+   el panel del catálogo sigue comprobando 1 artículo, 0 unidades y la exclusión de medicamentos sin lote.
+
+ENTORNO
+Python 3.12.13; Django 5.2.17; Coverage 7.18.0; MySQL 26.7.0.
+MySQL temporal con socket exclusivo bajo /private/tmp/sigri-qa-, sin TCP.
+Configuración QA aislada: no carga .env ni usa credenciales del VPS.
+Django creó test_sigri_qa y la eliminó al finalizar.
+La instancia temporal se apagó después de verificar los resultados.
+
+COBERTURA DE SENTENCIAS
+89.54 % (5117 de 5715 sentencias); 598 sin ejecutar.
+No se midió cobertura de ramas. No certifica ausencia de defectos.
+La cobertura histórica y la nueva corresponden a revisiones y cantidades de pruebas distintas.
+
+LÍMITES
+No se modificó ni se ejecutaron pruebas contra el VPS.
+MySQL 26.7.0 temporal no sustituye una validación con la versión exacta de producción.
+La prueba entre conexiones acredita exclusión del programador de respaldos;
+no acredita concurrencia de autoasignación TI ni movimientos de stock.
+No incluye pruebas de navegador, ZAP, suite JavaScript, Google OAuth real ni aceptación de usuarios.
+Se mantienen las advertencias de configuración de Axes y las restricciones condicionales no admitidas por MySQL.
+No se cambiaron permisos, TLS, cifrado ni requisitos de respaldo para hacer pasar la suite.
+
+ARCHIVOS
+Pruebas_Antes_Correccion.txt: reproducción de los 11 errores en la versión actual antes de corregir.
+Pruebas_Automatizadas.txt: ejecución final completa, nombres y resultados.
+Resultados_por_prueba.txt: resultado de cada uno de los 332 métodos.
+Entorno_y_resultado.json: versiones, 11 errores históricos resueltos, resultados y hashes de fuentes.
+Cobertura.txt, Cobertura.json y Cobertura.xml: medición nueva de cobertura de sentencias.
+Correcciones.patch: diferencia de código y pruebas respecto del commit base.
+configuracion_qa.py y ejecutar_qa.py: configuración y ejecutor reproducibles.
+Repetir_medicion.txt: instrucciones para repetir la medición aislada.

@@ -223,3 +223,20 @@ class ProgramacionRespaldosTests(TestCase):
                     raise RuntimeError("Fin inesperado")
             self.assertEqual(cursor.execute.call_count, 2)
             self.assertIn("RELEASE_LOCK", cursor.execute.call_args.args[0])
+
+    def test_bloqueo_mysql_excluye_otra_conexion_y_se_libera(self):
+        from django.db import connection
+        if connection.vendor != "mysql":
+            self.skipTest("Requiere conexiones MySQL independientes.")
+        otra = connection.copy(alias="qa_bloqueo_independiente")
+        try:
+            with bloqueo_programador() as adquirido:
+                self.assertTrue(adquirido)
+                with patch("core.respaldo_programacion.connection", otra):
+                    with bloqueo_programador() as competidor:
+                        self.assertFalse(competidor)
+            with patch("core.respaldo_programacion.connection", otra):
+                with bloqueo_programador() as adquirido:
+                    self.assertTrue(adquirido)
+        finally:
+            otra.close()

@@ -76,3 +76,21 @@ Asimismo, representa una acción de mejora continua frente a la retroalimentaci�
 - Historial de commits del proyecto.
 - Planes de pruebas QA.
 - Documentación técnica y académica del proyecto.
+
+## 10. Verificación técnica de trazabilidad — 13/12/2026
+
+La versión 2.0 de la [matriz de trazabilidad](07_Matriz_Trazabilidad.md) sustituye las asociaciones candidatas por referencias a diffs consultados y métodos de prueba ejecutados. Se incorporaron 11 casos para login, requerimientos, alta de artículos y PDF. La revisión abarca 18 historias o tarjetas, incluida RBAC.
+
+La ejecución sobre el código base `45f734e`, más las pruebas locales identificadas por SHA-256, registró **331 pruebas: 330 aprobadas y 1 con error**, sin omisiones. Se utilizó SQLite en memoria con `ATOMIC_REQUESTS=True`, sin cargar `.env` ni acceder a la base del VPS. Esto no equivale a una validación de concurrencia MySQL, de Google OAuth real ni a la aceptación del cliente.
+
+El error del dashboard de inventario y las brechas de alcance se identifican en la matriz como DT-01 a DT-05. La entrega de medicamentos no se presenta como un registro clínico de pacientes. El bloqueo vigente de 3 intentos por 15 minutos se distingue del criterio histórico de 2 intentos por 1 minuto.
+
+Evidencia reproducible: [resultados individuales](../QA/Ejecucion_2026-12-13/Resultados_por_prueba.txt), [entorno y resultados estructurados](../QA/Ejecucion_2026-12-13/Resultados.json), [casos por historia](../QA/Ejecucion_2026-12-13/Casos_trazados.md) y [diffs consultados](../QA/Ejecucion_2026-12-13/Commits_inspeccionados.md). Se conserva íntegra la evidencia del 05/12/2026; los resultados nuevos no se atribuyen retrospectivamente a los sprints ni a sus commits.
+
+## 11. Corrección de los errores QA y repetición MySQL — 13/12/2026
+
+La [nueva evidencia QA](../QA/Ejecucion_2026-12-13_Correccion/Resumen_QA.txt) registra la reproducción de los 11 errores anteriores y una ejecución final de **332 pruebas aprobadas de 332, sin fallos, errores ni omisiones**, en MySQL temporal aislado. La cobertura de sentencias medida nuevamente fue **89,54 %**.
+
+Se corrigió la reentrada del bloqueo del programador de respaldos, se evitó el cierre duplicado de una respuesta de descarga en la prueba y se actualizó la consulta del contexto del dashboard en la prueba de inventario. Los nueve errores posteriores de respaldos eran una propagación de la conexión transaccional cerrada. Se añadió una prueba entre conexiones MySQL reales para comprobar exclusión y liberación del bloqueo.
+
+El registro inicial de 331 casos sobre SQLite y su error se conserva como antecedente; no representa el resultado final de esta corrección. La evidencia del 05/12/2026 tampoco se modifica. La [resolución por método](../QA/Ejecucion_2026-12-13_Correccion/Resolucion_errores.md) y los hashes permiten contrastar las fuentes ejecutadas. DT-01 queda cerrado en la matriz. No se modificó el VPS ni se ensayó un ciclo de restauración real en producción.

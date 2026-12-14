@@ -1,0 +1,27 @@
+REPETIR LA MEDICIÓN (conservar la carpeta de evidencia antes de volver a ejecutarla)
+
+Requisitos: dependencias del proyecto, coverage==7.18.0 y un servidor MySQL local instalado.
+No usar el VPS, una base existente ni sus credenciales.
+Ejecutar desde la raíz del proyecto.
+
+1. Preparar una carpeta exclusiva:
+   task_qa_dir=$(mktemp -d /private/tmp/sigri-qa-repeticion-XXXXXX)
+   mkdir "$task_qa_dir/datos"
+   mysqld --no-defaults --initialize-insecure --datadir="$task_qa_dir/datos" --log-error="$task_qa_dir/inicializacion.log"
+
+2. En una terminal dedicada, iniciar el servidor sin TCP con esa ruta real:
+   mysqld --no-defaults --datadir="$task_qa_dir/datos" --socket="$task_qa_dir/qa.sock" --pid-file="$task_qa_dir/qa.pid" --log-error="$task_qa_dir/servidor.log" --skip-networking --mysqlx=OFF
+
+3. En otra terminal, definir SIGRI_QA_SOCKET con la ruta generada anteriormente y ejecutar:
+   export SIGRI_QA_SOCKET="/private/tmp/sigri-qa-repeticion-RUTA_REAL/qa.sock"
+   .venv/bin/python "FASE 2/Evidencias del proyecto/QA/Ejecucion_2026-12-13_Correccion/ejecutar_qa.py" > "FASE 2/Evidencias del proyecto/QA/Ejecucion_2026-12-13_Correccion/Pruebas_Automatizadas.txt" 2>&1
+
+4. Guardar el código de salida antes de ejecutar otro comando:
+   echo $?
+   Debe ser 0 para una suite aprobada. El JSON conserva resultados individuales y cobertura.
+
+5. Apagar exclusivamente la instancia de QA:
+   mysqladmin --no-defaults --socket="$SIGRI_QA_SOCKET" --user=root shutdown
+
+Django elimina test_sigri_qa. El servidor solo usa el socket temporal validado por configuracion_qa.
+Las pruebas de procesos de volcado/restauración de respaldos utilizan dobles controlados: no acreditan un ciclo de restauración real ni una conexión al VPS.

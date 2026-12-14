@@ -206,7 +206,7 @@ class RespaldosTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("no-store", response["Cache-Control"])
         contenido = b"".join(response.streaming_content)
-        response.close()
+        self.assertTrue(response.closed)
         with zipfile.ZipFile(io.BytesIO(contenido)) as paquete:
             self.assertEqual(set(paquete.namelist()), {f"{copia.pk.hex}.cesfam", f"{copia.pk.hex}.json"})
             self.assertEqual(paquete.read(f"{copia.pk.hex}.cesfam"), (self.root / f"{copia.pk.hex}.cesfam").read_bytes())

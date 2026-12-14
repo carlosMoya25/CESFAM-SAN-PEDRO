@@ -1,0 +1,1438 @@
+Creating test database for alias 'default' ('test_sigri_qa')...
+Found 331 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: allauth, google, messages, staticfiles
+  Apply all migrations: account, admin, auth, axes, contenttypes, core, farmacia, inventario, organizacion, requerimientos, sessions, sites, socialaccount, usuarios
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying organizacion.0001_initial... OK
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying usuarios.0001_initial... OK
+  Applying account.0001_initial... OK
+  Applying account.0002_email_max_length... OK
+  Applying account.0003_alter_emailaddress_create_unique_verified_email... OK
+  Applying account.0004_alter_emailaddress_drop_unique_email... OK
+  Applying account.0005_emailaddress_idx_upper_email... OK
+  Applying account.0006_emailaddress_lower... OK
+  Applying account.0007_emailaddress_idx_email... OK
+  Applying account.0008_emailaddress_unique_primary_email_fixup... OK
+  Applying account.0009_emailaddress_unique_primary_email... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying axes.0001_initial... OK
+  Applying axes.0002_auto_20151217_2044... OK
+  Applying axes.0003_auto_20160322_0929... OK
+  Applying axes.0004_auto_20181024_1538... OK
+  Applying axes.0005_remove_accessattempt_trusted... OK
+  Applying axes.0006_remove_accesslog_trusted... OK
+  Applying axes.0007_alter_accessattempt_unique_together... OK
+  Applying axes.0008_accessfailurelog... OK
+  Applying axes.0009_add_session_hash... OK
+  Applying axes.0010_accessattemptexpiration... OK
+  Applying core.0001_initial... OK
+  Applying core.0002_historialresponsableprivacidad_and_more... OK
+  Applying core.0003_solicitudderecho_eventosolicitudderecho_and_more... OK
+  Applying core.0004_configuracionprivacidad_autorizados_and_more... OK
+  Applying core.0005_reglaconservacion_cambioreglaconservacion_and_more... OK
+  Applying core.0006_respaldobase_pruebarestauracion... OK
+  Applying core.0007_descargarespaldo... OK
+  Applying core.0008_politicarespaldos_cambiopoliticarespaldos_and_more... OK
+  Applying core.0009_cambioprogramacionrespaldos_programacionrespaldos_and_more... OK
+  Applying core.0010_eventoauditoria... OK
+  Applying organizacion.0002_alter_anexo_options_anexo_tipo... OK
+  Applying requerimientos.0001_initial... OK
+  Applying requerimientos.0002_datos_iniciales... OK
+  Applying inventario.0001_initial... OK
+  Applying inventario.0002_crear_tipos_movimiento... OK
+  Applying farmacia.0001_initial... OK
+  Applying farmacia.0002_importacionmedicamentos... OK
+  Applying farmacia.0003_detallemovimientofarmacia_codigo_registrado_and_more... OK
+  Applying farmacia.0004_movimientofarmacia_clave_traslado_and_more... OK
+  Applying farmacia.0005_stockpendientefarmacia... OK
+  Applying farmacia.0006_movimientofarmacia_clave_salida_and_more... OK
+  Applying farmacia.0007_movimientofarmacia_destinatario... OK
+  Applying sessions.0001_initial... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+  Applying socialaccount.0001_initial... OK
+  Applying socialaccount.0002_token_max_lengths... OK
+  Applying socialaccount.0003_extra_data_default_dict... OK
+  Applying socialaccount.0004_app_provider_id_settings... OK
+  Applying socialaccount.0005_socialtoken_nullable_app... OK
+  Applying socialaccount.0006_alter_socialaccount_extra_data... OK
+  Applying usuarios.0002_alter_usuario_managers... OK
+  Applying usuarios.0003_crear_roles_iniciales... OK
+  Applying usuarios.0004_historialseguridad... OK
+  Applying usuarios.0005_historialadministracion... OK
+  Applying usuarios.0006_usuario_debe_cambiar_clave... OK
+  Applying usuarios.0007_usuario_revision_acceso...System check identified some issues:
+
+WARNINGS:
+?: (axes.W006) AXES_LOCKOUT_PARAMETERS does not contain 'ip_address'. This configuration allows attackers to bypass rate limits by rotating User-Agents or Cookies.
+	HINT: Add 'ip_address' to AXES_LOCKOUT_PARAMETERS.
+account.EmailAddress: (models.W036) MySQL does not support unique constraints with conditions.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+account.EmailAddress: (models.W036) MySQL does not support unique constraints with conditions.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+
+System check identified 3 issues (0 silenced).
+test_borrado_directo_y_masivo_conservan_registros_y_saldos (core.test_admin_trazabilidad.AdminTrazabilidadTests.test_borrado_directo_y_masivo_conservan_registros_y_saldos) ... {"fecha": "2026-12-13T18:39:21.191991+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "85bc9f0e-3049-40dc-abe5-b1bb87b3e5bb", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2207:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.195870+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "b360ca13-acd7-4711-a934-4d68f9310264", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2210:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.215563+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "bae2f60e-354e-4160-b06c-352413c02785", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2207:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.217076+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "f367fc7f-d7e3-4a4a-81e1-10d5dc14f5dc", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2210:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.225732+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "80b3c7b3-cccc-464b-831b-5b016b53064a", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2207:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.227020+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "4604b47b-caff-4fa9-99c6-39c38c3a08cf", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2210:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.235177+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "c4a88d2a-aa43-4374-9c05-75edec45769b", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2207:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.236854+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "0ca2e714-14c4-43b9-a275-81d32a88cd08", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2210:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.245781+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "2ba821ca-26c3-4501-b62b-8f8883f9a405", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2207:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.247139+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "8c4652d8-7b52-48dd-a956-174a7cf88372", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2210:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.255756+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "127c9c71-ca23-4e30-8a03-50da37f694bb", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2207:delete_view", "options.py:2225:_delete_view"]}
+{"fecha": "2026-12-13T18:39:21.257421+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "689da4b7-222f-431a-98d6-b0de51e8276d", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2210:delete_view", "options.py:2225:_delete_view"]}
+ok
+test_post_directo_no_crea_ni_modifica_registros (core.test_admin_trazabilidad.AdminTrazabilidadTests.test_post_directo_no_crea_ni_modifica_registros) ... {"fecha": "2026-12-13T18:39:21.272231+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "8183fdcd-3e23-471c-93f1-489f70fc4820", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1985:add_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1860:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.273845+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "42fd5b74-29c5-4c23-b0e3-66adc2ac518c", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1988:change_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1868:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.275564+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "34e7c1a8-0069-4e45-9865-2f801d425a89", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1985:add_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1860:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.277487+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "9b07cd51-8064-4aac-b519-c1d2d5f2277b", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1988:change_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1868:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.279363+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "be587021-0421-422c-b4d7-8dd5309f1601", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1985:add_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1860:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.280806+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "18eba097-0c7b-444d-bf01-8654358c552f", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1988:change_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1868:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.282431+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "73e6688d-3b12-4171-9c55-b445c81a14a5", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1985:add_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1860:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.283758+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "d87fc6ba-9d07-4698-b7d4-7d955540a1ac", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1988:change_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1868:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.285446+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "eb93c514-b39c-443c-9c9a-697da1a0207c", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1985:add_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1860:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.286819+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "ca88ad51-7a57-4f4b-aae9-4fc0537dadc8", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1988:change_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1868:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.288324+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "2fd91c57-4bfd-45a2-a92d-2bea56ac76c2", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1985:add_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1860:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.289994+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "fb2fa1d2-02b1-4dbb-a11a-89ec55246c14", "usuario_id": 1, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1988:change_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1868:_changeform_view"]}
+ok
+test_superusuario_puede_consultar_sin_acciones_de_guardado_o_borrado (core.test_admin_trazabilidad.AdminTrazabilidadTests.test_superusuario_puede_consultar_sin_acciones_de_guardado_o_borrado) ... ok
+test_admin_consulta_sin_poder_modificar_ni_borrar_auditoria (core.test_auditoria.AuditoriaTests.test_admin_consulta_sin_poder_modificar_ni_borrar_auditoria) ... {"fecha": "2026-12-13T18:39:21.413085+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "babc4657-263b-41be-b3e3-e2895e456b7f", "usuario_id": 2, "excepcion": "PermissionDenied", "pila": ["contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "options.py:1988:change_view", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:1844:changeform_view", "options.py:1868:_changeform_view"]}
+{"fecha": "2026-12-13T18:39:21.414612+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "ac58e9e5-6110-490b-8f71-b3e96eac0187", "usuario_id": 2, "excepcion": "PermissionDenied", "pila": ["base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2210:delete_view", "options.py:2225:_delete_view"]}
+ok
+test_borrado_masivo_de_grupos_refleja_membresias_finales_reales (core.test_auditoria.AuditoriaTests.test_borrado_masivo_de_grupos_refleja_membresias_finales_reales) ... ok
+test_borrar_grupo_registra_retirada_de_roles_de_sus_usuarios (core.test_auditoria.AuditoriaTests.test_borrar_grupo_registra_retirada_de_roles_de_sus_usuarios) ... ok
+test_cambio_seguro_conserva_actor_y_valores_operativos_sin_textos (core.test_auditoria.AuditoriaTests.test_cambio_seguro_conserva_actor_y_valores_operativos_sin_textos) ... ok
+test_comando_fallido_guarda_origen_y_no_expone_excepcion (core.test_auditoria.AuditoriaTests.test_comando_fallido_guarda_origen_y_no_expone_excepcion) ... {"fecha": "2026-12-13T18:39:21.441621+00:00", "nivel": "ERROR", "logger": "cesfam.auditoria", "accion": "COMANDO_FALLIDO", "resultado": "FALLIDA", "solicitud_id": "d0204717-bb09-4863-9391-876c1e52f2e1", "excepcion": "ValueError", "pila": ["auditoria.py:68:ejecutar", "crear_respaldo.py:17:handle", "mock.py:1139:__call__", "mock.py:1143:_mock_call", "mock.py:1198:_execute_mock_call"]}
+ok
+test_consulta_de_ficha_guarda_id_seguro_sin_parametros (core.test_auditoria.AuditoriaTests.test_consulta_de_ficha_guarda_id_seguro_sin_parametros) ... ok
+test_credenciales_rechazadas_marcan_tambien_solicitud_http (core.test_auditoria.AuditoriaTests.test_credenciales_rechazadas_marcan_tambien_solicitud_http) ... {"fecha": "2026-12-13T18:39:21.630569+00:00", "nivel": "WARNING", "logger": "axes.handlers.database", "solicitud_id": "d9df0881-c44a-40a8-a5e2-d44615a1e064"}
+ok
+test_denegacion_y_ruta_inexistente_no_guardan_url_atacante (core.test_auditoria.AuditoriaTests.test_denegacion_y_ruta_inexistente_no_guardan_url_atacante) ... {"fecha": "2026-12-13T18:39:21.645021+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:21.646750+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_detalle_de_movimiento_atribuye_actor_al_ejecutar_servicio_directo (core.test_auditoria.AuditoriaTests.test_detalle_de_movimiento_atribuye_actor_al_ejecutar_servicio_directo) ... ok
+test_ejecucion_interrumpida_tiene_evento_aunque_no_haya_copia_nueva (core.test_auditoria.AuditoriaTests.test_ejecucion_interrumpida_tiene_evento_aunque_no_haya_copia_nueva) ... ok
+test_fallo_500_se_correlaciona_sin_imprimir_secreto (core.test_auditoria.AuditoriaTests.test_fallo_500_se_correlaciona_sin_imprimir_secreto) ... {"fecha": "2026-12-13T18:39:21.679047+00:00", "nivel": "ERROR", "logger": "django.request", "solicitud_id": "e848d10d-14ea-42a6-8c10-8246f68a16a5", "usuario_id": 2, "excepcion": "ValueError", "pila": []}
+ok
+test_fallo_de_respaldo_no_deja_archivos_ni_registro (core.test_auditoria.AuditoriaTests.test_fallo_de_respaldo_no_deja_archivos_ni_registro) ... ok
+test_filtro_de_fecha_usa_dia_completo_de_chile (core.test_auditoria.AuditoriaTests.test_filtro_de_fecha_usa_dia_completo_de_chile) ... ok
+test_formateador_funciona_antes_de_inicializar_django (core.test_auditoria.AuditoriaTests.test_formateador_funciona_antes_de_inicializar_django) ... ok
+test_formato_tecnico_excluye_mensajes_excepciones_y_payloads (core.test_auditoria.AuditoriaTests.test_formato_tecnico_excluye_mensajes_excepciones_y_payloads) ... ok
+test_formulario_invalido_es_rechazado_sin_inventar_cambio (core.test_auditoria.AuditoriaTests.test_formulario_invalido_es_rechazado_sin_inventar_cambio) ... ok
+test_formulario_requerimiento_invalido_no_se_confunde_con_finalizado (core.test_auditoria.AuditoriaTests.test_formulario_requerimiento_invalido_no_se_confunde_con_finalizado) ... ok
+test_funcionario_anonimo_e_inactivo_no_consultan_panel (core.test_auditoria.AuditoriaTests.test_funcionario_anonimo_e_inactivo_no_consultan_panel) ... {"fecha": "2026-12-13T18:39:21.779456+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_guardado_parcial_solo_audita_campos_que_se_persistieron (core.test_auditoria.AuditoriaTests.test_guardado_parcial_solo_audita_campos_que_se_persistieron) ... ok
+test_login_logout_y_fallo_no_filtran_credenciales_ni_arrastran_actor (core.test_auditoria.AuditoriaTests.test_login_logout_y_fallo_no_filtran_credenciales_ni_arrastran_actor) ... {"fecha": "2026-12-13T18:39:22.043836+00:00", "nivel": "WARNING", "logger": "axes.handlers.database", "solicitud_id": "d79f41dc-75d7-4992-91ab-4f4de561c8a2"}
+ok
+test_movimiento_de_servicio_tambien_se_audita_sin_peticion_web (core.test_auditoria.AuditoriaTests.test_movimiento_de_servicio_tambien_se_audita_sin_peticion_web) ... ok
+test_navegacion_sigue_disponible_si_falla_persistencia_de_auditoria (core.test_auditoria.AuditoriaTests.test_navegacion_sigue_disponible_si_falla_persistencia_de_auditoria) ... ok
+test_panel_ambos_roles_filtros_invalidos_y_solo_lectura (core.test_auditoria.AuditoriaTests.test_panel_ambos_roles_filtros_invalidos_y_solo_lectura) ... {"fecha": "2026-12-13T18:39:22.179458+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "d673d1b2-03e4-4425-b063-b8ad70935649", "usuario_id": 2}
+{"fecha": "2026-12-13T18:39:22.191440+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "112682d0-b4de-4be2-ae34-6b852e56f068", "usuario_id": 3}
+ok
+test_password_correo_y_datos_personales_no_se_copian (core.test_auditoria.AuditoriaTests.test_password_correo_y_datos_personales_no_se_copian) ... ok
+test_peticion_guarda_ruta_normalizada_y_uuid_sin_parametros (core.test_auditoria.AuditoriaTests.test_peticion_guarda_ruta_normalizada_y_uuid_sin_parametros) ... ok
+test_privacidad_registra_referencia_sin_contenido_de_solicitud (core.test_auditoria.AuditoriaTests.test_privacidad_registra_referencia_sin_contenido_de_solicitud) ... ok
+test_responsable_muestra_correo_y_distingue_eventos_sin_sesion (core.test_auditoria.AuditoriaTests.test_responsable_muestra_correo_y_distingue_eventos_sin_sesion) ... ok
+test_roles_y_permisos_m2m_se_auditan (core.test_auditoria.AuditoriaTests.test_roles_y_permisos_m2m_se_auditan) ... ok
+test_rollback_no_conserva_cambio_ni_evento_completado (core.test_auditoria.AuditoriaTests.test_rollback_no_conserva_cambio_ni_evento_completado) ... ok
+test_ti_con_staff_consulta_admin_y_otro_staff_no_aunque_tenga_permiso (core.test_auditoria.AuditoriaTests.test_ti_con_staff_consulta_admin_y_otro_staff_no_aunque_tenga_permiso) ... {"fecha": "2026-12-13T18:39:22.371313+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "2a9aebee-d892-4f5e-90c6-99567a76a8e9", "usuario_id": 4, "excepcion": "PermissionDenied", "pila": ["exception.py:55:inner", "base.py:197:_get_response", "contextlib.py:81:inner", "options.py:720:wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "cache.py:80:_view_wrapper", "sites.py:246:inner", "decorators.py:48:_wrapper", "decorators.py:192:_view_wrapper", "decorators.py:190:_view_wrapper", "options.py:2022:changelist_view"]}
+ok
+test_cadena_de_configuracion_validacion_habilitacion_auditada (core.test_canal.CanalInstitucionalTests.test_cadena_de_configuracion_validacion_habilitacion_auditada) ... ok
+test_cambiar_configuracion_suspendey_exige_validacion_nueva (core.test_canal.CanalInstitucionalTests.test_cambiar_configuracion_suspendey_exige_validacion_nueva) ... ok
+test_csrf_configuracion_envio_y_respuesta (core.test_canal.CanalInstitucionalTests.test_csrf_configuracion_envio_y_respuesta) ... {"fecha": "2026-12-13T18:39:22.408597+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "66ea6d92-1967-46c9-827a-760fd1bad4b2", "usuario_id": 5}
+{"fecha": "2026-12-13T18:39:22.411741+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "ba510fc3-3864-486c-8bce-618791119b36", "usuario_id": 9}
+{"fecha": "2026-12-13T18:39:22.414622+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "daec767b-47dc-40c6-86cf-318af5e0c9c2", "usuario_id": 7}
+ok
+test_formularios_validan_requeridos_y_rutas_funcionan (core.test_canal.CanalInstitucionalTests.test_formularios_validan_requeridos_y_rutas_funcionan) ... ok
+test_habilitar_no_convierte_borradores_y_enviar_genera_acuse_una_vez (core.test_canal.CanalInstitucionalTests.test_habilitar_no_convierte_borradores_y_enviar_genera_acuse_una_vez) ... {"fecha": "2026-12-13T18:39:22.478278+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_nadie_habilita_sin_configuracion_y_validacion (core.test_canal.CanalInstitucionalTests.test_nadie_habilita_sin_configuracion_y_validacion) ... ok
+test_no_puede_responderse_a_si_mismo_ni_enviar_por_otro (core.test_canal.CanalInstitucionalTests.test_no_puede_responderse_a_si_mismo_ni_enviar_por_otro) ... {"fecha": "2026-12-13T18:39:22.497720+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_reemplazar_designaciones_antes_de_desactivar (core.test_canal.CanalInstitucionalTests.test_reemplazar_designaciones_antes_de_desactivar) ... ok
+test_responder_verifica_identidad_y_es_definitivo_sin_cambiar_perfil (core.test_canal.CanalInstitucionalTests.test_responder_verifica_identidad_y_es_definitivo_sin_cambiar_perfil) ... ok
+test_sin_canal_o_revision_vigente_o_confirmacion_no_envia (core.test_canal.CanalInstitucionalTests.test_sin_canal_o_revision_vigente_o_confirmacion_no_envia) ... ok
+test_solo_admin_configura_y_solo_validador_designado_valida (core.test_canal.CanalInstitucionalTests.test_solo_admin_configura_y_solo_validador_designado_valida) ... {"fecha": "2026-12-13T18:39:22.548472+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.567702+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_solo_autorizados_ven_recibidas_y_nadie_ve_borradores_ajenos (core.test_canal.CanalInstitucionalTests.test_solo_autorizados_ven_recibidas_y_nadie_ve_borradores_ajenos) ... {"fecha": "2026-12-13T18:39:22.583672+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.585216+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.588461+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.590072+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.593458+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.594975+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.606248+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.607411+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_suspender_canal_no_impide_responder_y_retirar_autorizacion_si (core.test_canal.CanalInstitucionalTests.test_suspender_canal_no_impide_responder_y_retirar_autorizacion_si) ... {"fecha": "2026-12-13T18:39:22.631676+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_borradores_excluye_recibidas_y_no_modifica_contenidos (core.test_conservacion.ConservacionTests.test_borradores_excluye_recibidas_y_no_modifica_contenidos) ... ok
+test_constancias_actuales_no_se_incluyen_aunque_sean_antiguas (core.test_conservacion.ConservacionTests.test_constancias_actuales_no_se_incluyen_aunque_sean_antiguas) ... ok
+test_cuentas_sin_fecha_de_baja_no_se_clasifican_por_antiguedad (core.test_conservacion.ConservacionTests.test_cuentas_sin_fecha_de_baja_no_se_clasifican_por_antiguedad) ... ok
+test_derechos_respondidos_desde_respuesta_no_desde_creacion (core.test_conservacion.ConservacionTests.test_derechos_respondidos_desde_respuesta_no_desde_creacion) ... ok
+test_importadas_o_pendientes_con_movimientos_quedan_fuera (core.test_conservacion.ConservacionTests.test_importadas_o_pendientes_con_movimientos_quedan_fuera) ... ok
+test_informe_conserva_version_de_regla_y_fecha_de_corte (core.test_conservacion.ConservacionTests.test_informe_conserva_version_de_regla_y_fecha_de_corte) ... ok
+test_interfaz_guardar_simular_y_ver_informe_sin_accion_de_borrado (core.test_conservacion.ConservacionTests.test_interfaz_guardar_simular_y_ver_informe_sin_accion_de_borrado) ... {"fecha": "2026-12-13T18:39:22.686390+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "691e27b2-437c-4325-8bc9-9aabcfe61c7e", "usuario_id": 12}
+{"fecha": "2026-12-13T18:39:22.687870+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.689309+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_propuesta_auditada_y_control_de_revision (core.test_conservacion.ConservacionTests.test_propuesta_auditada_y_control_de_revision) ... ok
+test_requerimientos_excluye_abiertos_y_actividad_reciente_en_historial (core.test_conservacion.ConservacionTests.test_requerimientos_excluye_abiertos_y_actividad_reciente_en_historial) ... ok
+test_rutas_solo_administracion_y_csrf (core.test_conservacion.ConservacionTests.test_rutas_solo_administracion_y_csrf) ... {"fecha": "2026-12-13T18:39:22.708626+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.709764+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.710923+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.712057+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.715207+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.716365+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.717474+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.718536+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.725304+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "2b6e35d3-021b-4717-a5a6-4da5dc0a94aa", "usuario_id": 12}
+{"fecha": "2026-12-13T18:39:22.726568+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "79c89b5d-80b7-4b56-90ea-a67082fcd6a9", "usuario_id": 12}
+ok
+test_sesiones_se_cuentan_desde_vencimiento_y_no_se_borran (core.test_conservacion.ConservacionTests.test_sesiones_se_cuentan_desde_vencimiento_y_no_se_borran) ... ok
+test_sin_plazos_no_crea_informe_ni_asume_defaults (core.test_conservacion.ConservacionTests.test_sin_plazos_no_crea_informe_ni_asume_defaults) ... ok
+test_validacion_de_plazo_fundamento_y_categoria (core.test_conservacion.ConservacionTests.test_validacion_de_plazo_fundamento_y_categoria) ... ok
+test_acceso_a_privacidad_disponible_con_cambio_clave_pendiente (core.test_derechos.DerechosUsuarioTests.test_acceso_a_privacidad_disponible_con_cambio_clave_pendiente) ... ok
+test_anonimos_y_csrf_y_metodos (core.test_derechos.DerechosUsuarioTests.test_anonimos_y_csrf_y_metodos) ... {"fecha": "2026-12-13T18:39:22.776741+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "800cd57e-dc3e-4de7-b74a-bdbb9de6d3c4", "usuario_id": 19}
+{"fecha": "2026-12-13T18:39:22.777759+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "03f374d1-a029-4292-a86f-dbd681d7852c", "usuario_id": 19}
+{"fecha": "2026-12-13T18:39:22.785125+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "d76bb46e-1585-432b-aec8-76e7f463c94e", "usuario_id": 19}
+{"fecha": "2026-12-13T18:39:22.786413+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "8c193582-9dee-4396-9d1d-745493fdb335", "usuario_id": 19}
+ok
+test_cambiar_rectificacion_a_acceso_limpia_campos_anteriores (core.test_derechos.DerechosUsuarioTests.test_cambiar_rectificacion_a_acceso_limpia_campos_anteriores) ... ok
+test_crea_borrador_sin_constancia_y_registra_folio_e_historial (core.test_derechos.DerechosUsuarioTests.test_crea_borrador_sin_constancia_y_registra_folio_e_historial) ... ok
+test_doble_envio_no_duplica_ni_modifica_borrador_previo (core.test_derechos.DerechosUsuarioTests.test_doble_envio_no_duplica_ni_modifica_borrador_previo) ... ok
+test_edita_con_historial_y_rechaza_pestana_desactualizada (core.test_derechos.DerechosUsuarioTests.test_edita_con_historial_y_rechaza_pestana_desactualizada) ... ok
+test_no_admite_cambiar_clave_de_otro_formulario (core.test_derechos.DerechosUsuarioTests.test_no_admite_cambiar_clave_de_otro_formulario) ... ok
+test_otro_usuario_y_administrador_no_ven_ni_editan_borradores_ajenos (core.test_derechos.DerechosUsuarioTests.test_otro_usuario_y_administrador_no_ven_ni_editan_borradores_ajenos) ... {"fecha": "2026-12-13T18:39:22.874662+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.898880+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.900246+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.906679+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.907829+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.908985+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_paginas_invalidas_y_contenido_escapado (core.test_derechos.DerechosUsuarioTests.test_paginas_invalidas_y_contenido_escapado) ... ok
+test_rectificacion_valida_no_modifica_cuenta (core.test_derechos.DerechosUsuarioTests.test_rectificacion_valida_no_modifica_cuenta) ... ok
+test_solicitante_estado_y_revision_no_se_toman_de_campos_inyectados (core.test_derechos.DerechosUsuarioTests.test_solicitante_estado_y_revision_no_se_toman_de_campos_inyectados) ... ok
+test_valida_campos_y_no_admite_otros_derechos_ni_textos_excesivos (core.test_derechos.DerechosUsuarioTests.test_valida_campos_y_no_admite_otros_derechos_ni_textos_excesivos) ... ok
+test_enlaces_protegidos_de_varios_modulos_muestran_pagina_sin_cambiar_permisos (core.test_errores.ErroresAccesoTests.test_enlaces_protegidos_de_varios_modulos_muestran_pagina_sin_cambiar_permisos) ... {"fecha": "2026-12-13T18:39:22.994725+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.996093+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.997456+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.998684+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:22.999811+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.000941+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.002136+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_json_se_conserva_y_405_mantiene_metodos_permitidos (core.test_errores.ErroresAccesoTests.test_json_se_conserva_y_405_mantiene_metodos_permitidos) ... {"fecha": "2026-12-13T18:39:23.009999+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.010539+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "4e860a74-e336-418f-ba6e-48831ccffcd0", "usuario_id": 22}
+ok
+test_pagina_500_no_necesita_base_de_datos_ni_muestra_excepcion (core.test_errores.ErroresAccesoTests.test_pagina_500_no_necesita_base_de_datos_ni_muestra_excepcion) ... ok
+test_post_sin_permiso_muestra_aviso_y_no_crea_registros (core.test_errores.ErroresAccesoTests.test_post_sin_permiso_muestra_aviso_y_no_crea_registros) ... {"fecha": "2026-12-13T18:39:23.026305+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_recurso_inexistente_y_url_invalida_muestran_404_incluso_con_debug (core.test_errores.ErroresAccesoTests.test_recurso_inexistente_y_url_invalida_muestran_404_incluso_con_debug) ... {"fecha": "2026-12-13T18:39:23.035006+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.038148+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.039755+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.041137+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_respuestas_forbidden_y_excepciones_no_exponen_detalles (core.test_errores.ErroresAccesoTests.test_respuestas_forbidden_y_excepciones_no_exponen_detalles) ... {"fecha": "2026-12-13T18:39:23.045290+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.045936+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "b5094665-3b62-4619-ad5a-d56818dff81c", "usuario_id": 22, "excepcion": "PermissionDenied", "pila": ["exception.py:55:inner", "base.py:197:_get_response", "contextlib.py:81:inner", "test_errores.py:16:excepcion_permiso"]}
+{"fecha": "2026-12-13T18:39:23.048122+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.048828+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "1c513d03-1444-4842-aa6b-ba28dd5fa1ec", "usuario_id": 22, "excepcion": "PermissionDenied", "pila": ["exception.py:55:inner", "base.py:197:_get_response", "contextlib.py:81:inner", "test_errores.py:16:excepcion_permiso"]}
+ok
+test_usuario_sin_sesion_conserva_redireccion_a_login (core.test_errores.ErroresAccesoTests.test_usuario_sin_sesion_conserva_redireccion_a_login) ... ok
+test_usuario_sin_staff_no_recibe_formulario_de_admin_al_forzar_el_enlace (core.test_errores.ErroresAccesoTests.test_usuario_sin_staff_no_recibe_formulario_de_admin_al_forzar_el_enlace) ... {"fecha": "2026-12-13T18:39:23.076365+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_volver_atras_acepta_solo_paginas_internas_y_evade_bucle (core.test_errores.ErroresAccesoTests.test_volver_atras_acepta_solo_paginas_internas_y_evade_bucle) ... {"fecha": "2026-12-13T18:39:23.093847+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.095182+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.096406+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.097726+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.098956+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.100217+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.101496+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.102845+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.104293+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_definicion_parcial_muestra_pendientes_y_cuenta_desactivada (core.test_politica_respaldos.PoliticaRespaldosTests.test_definicion_parcial_muestra_pendientes_y_cuenta_desactivada) ... ok
+test_dia_y_hora_se_conservan_al_guardar_frecuencia_diaria_o_manual (core.test_politica_respaldos.PoliticaRespaldosTests.test_dia_y_hora_se_conservan_al_guardar_frecuencia_diaria_o_manual) ... ok
+test_exige_hora_dia_semanal_y_plan_si_misma_ubicacion (core.test_politica_respaldos.PoliticaRespaldosTests.test_exige_hora_dia_semanal_y_plan_si_misma_ubicacion) ... ok
+test_get_no_crea_politica_y_usuario_comun_no_accede (core.test_politica_respaldos.PoliticaRespaldosTests.test_get_no_crea_politica_y_usuario_comun_no_accede) ... {"fecha": "2026-12-13T18:39:23.220044+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.221411+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_guardado_revalida_cuenta_desactivada_despues_del_formulario (core.test_politica_respaldos.PoliticaRespaldosTests.test_guardado_revalida_cuenta_desactivada_despues_del_formulario) ... ok
+test_no_permite_sobrescribir_desde_pestana_antigua (core.test_politica_respaldos.PoliticaRespaldosTests.test_no_permite_sobrescribir_desde_pestana_antigua) ... ok
+test_post_requiere_csrf (core.test_politica_respaldos.PoliticaRespaldosTests.test_post_requiere_csrf) ... {"fecha": "2026-12-13T18:39:23.269549+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "046394a2-bd0b-4412-896b-61a10679253e", "usuario_id": 42}
+ok
+test_rechaza_custodios_iguales_inactivos_y_valores_fuera_de_rango (core.test_politica_respaldos.PoliticaRespaldosTests.test_rechaza_custodios_iguales_inactivos_y_valores_fuera_de_rango) ... ok
+test_tecnico_guarda_definicion_con_historial_sin_ejecutar_tareas (core.test_politica_respaldos.PoliticaRespaldosTests.test_tecnico_guarda_definicion_con_historial_sin_ejecutar_tareas) ... {"fecha": "2026-12-13T18:39:23.307697+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_administrador_tecnico_y_superusuario_ven_constancias_en_la_misma_pagina (core.test_privacidad.ConsultaConstanciasTests.test_administrador_tecnico_y_superusuario_ven_constancias_en_la_misma_pagina) ... ok
+test_anonimo_funcionario_y_staff_no_reciben_datos_aunque_fuercen_parametros (core.test_privacidad.ConsultaConstanciasTests.test_anonimo_funcionario_y_staff_no_reciben_datos_aunque_fuercen_parametros) ... ok
+test_apartado_muestra_estado_vacio (core.test_privacidad.ConsultaConstanciasTests.test_apartado_muestra_estado_vacio) ... ok
+test_paginacion_incluye_versiones_anteriores_y_admite_pagina_invalida (core.test_privacidad.ConsultaConstanciasTests.test_paginacion_incluye_versiones_anteriores_y_admite_pagina_invalida) ... ok
+test_aviso_publico_no_registra_lectura_y_ofrece_inicio_sesion (core.test_privacidad.PrivacidadTests.test_aviso_publico_no_registra_lectura_y_ofrece_inicio_sesion) ... ok
+test_confirmacion_autenticada_guarda_copia_y_no_duplica_ni_cambia_fecha (core.test_privacidad.PrivacidadTests.test_confirmacion_autenticada_guarda_copia_y_no_duplica_ni_cambia_fecha) ... ok
+test_cualquier_usuario_sin_rol_puede_consultar_sin_confirmar (core.test_privacidad.PrivacidadTests.test_cualquier_usuario_sin_rol_puede_consultar_sin_confirmar) ... ok
+test_login_ofrece_enlace_publico (core.test_privacidad.PrivacidadTests.test_login_ofrece_enlace_publico) ... ok
+test_no_admite_confirmacion_anonima_get_ni_sin_csrf (core.test_privacidad.PrivacidadTests.test_no_admite_confirmacion_anonima_get_ni_sin_csrf) ... {"fecha": "2026-12-13T18:39:23.488510+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "66ea117a-a9b1-45aa-90a9-64531d08ebc0", "usuario_id": 57}
+{"fecha": "2026-12-13T18:39:23.495698+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "29823161-0028-4466-90b4-ee2ffe3ea2dc", "usuario_id": 57}
+ok
+test_no_puede_registrar_por_otro_usuario_ni_ver_su_constancia (core.test_privacidad.PrivacidadTests.test_no_puede_registrar_por_otro_usuario_ni_ver_su_constancia) ... ok
+test_rechaza_confirmacion_sin_casilla_o_de_otra_version (core.test_privacidad.PrivacidadTests.test_rechaza_confirmacion_sin_casilla_o_de_otra_version) ... {"fecha": "2026-12-13T18:39:23.521470+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.525680+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.530044+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_usuario_con_cambio_clave_pendiente_puede_leer_y_confirmar (core.test_privacidad.PrivacidadTests.test_usuario_con_cambio_clave_pendiente_puede_leer_y_confirmar) ... ok
+test_activacion_registra_solicitud_aunque_el_ejecutor_pierda_senal (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_activacion_registra_solicitud_aunque_el_ejecutor_pierda_senal) ... ok
+test_bloqueo_exclusivo_e_interrupcion_no_se_presenta_como_exito (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_bloqueo_exclusivo_e_interrupcion_no_se_presenta_como_exito) ... ERROR
+test_bloqueo_mysql_se_libera_incluso_ante_error (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_bloqueo_mysql_se_libera_incluso_ante_error) ... ok
+test_cambiar_politica_suspende_y_deja_historial (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_cambiar_politica_suspende_y_deja_historial) ... ok
+test_cambio_de_hora_hora_inexistente_y_hora_repetida (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_cambio_de_hora_hora_inexistente_y_hora_repetida) ... ok
+test_custodio_inactivo_impide_ejecutar_y_actualiza_diagnostico (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_custodio_inactivo_impide_ejecutar_y_actualiza_diagnostico) ... ok
+test_ejecuta_una_vez_por_turno_y_no_acumula_copias_perdidas (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_ejecuta_una_vez_por_turno_y_no_acumula_copias_perdidas) ... ok
+test_fallo_registrado_sin_exponer_excepciones_ni_reintentar (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_fallo_registrado_sin_exponer_excepciones_ni_reintentar) ... ok
+test_horarios_diarios_semanales_y_cada_doce_horas (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_horarios_diarios_semanales_y_cada_doce_horas) ... ok
+test_manual_informa_bloqueo_en_el_mismo_formulario (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_manual_informa_bloqueo_en_el_mismo_formulario) ... ok
+test_no_activa_politica_parcial_ni_revision_antigua (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_no_activa_politica_parcial_ni_revision_antigua) ... ok
+test_permisos_csrf_y_confirmacion_en_panel (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_permisos_csrf_y_confirmacion_en_panel) ... {"fecha": "2026-12-13T18:39:23.629013+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.635678+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "1cd6edb0-e29a-46bf-9768-23318e4f90f3", "usuario_id": 81}
+{"fecha": "2026-12-13T18:39:23.638644+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "63698ea5-0563-4165-8fb4-39b528782e82", "usuario_id": 81}
+ok
+test_solicitud_sin_ejecutor_no_se_muestra_como_operativa (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_solicitud_sin_ejecutor_no_se_muestra_como_operativa) ... ok
+test_suspendida_sin_clave_y_otro_ejecutor_no_generan_copias (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_suspendida_sin_clave_y_otro_ejecutor_no_generan_copias) ... ok
+test_turnos_anteriores_a_activacion_no_se_ejecutan (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_turnos_anteriores_a_activacion_no_se_ejecutan) ... ok
+test_almacenamiento_publico_y_permisos_inseguros_rechazados (core.test_respaldos.RespaldosTests.test_almacenamiento_publico_y_permisos_inseguros_rechazados) ... ok
+test_cifrado_autenticado_y_clave_no_se_reemplaza (core.test_respaldos.RespaldosTests.test_cifrado_autenticado_y_clave_no_se_reemplaza) ... ok
+test_cliente_docker_solo_monta_credenciales_temporales_y_exige_tls (core.test_respaldos.RespaldosTests.test_cliente_docker_solo_monta_credenciales_temporales_y_exige_tls) ... ok
+test_copia_alterada_ausente_o_enlazada_no_se_descarga (core.test_respaldos.RespaldosTests.test_copia_alterada_ausente_o_enlazada_no_se_descarga) ... {"fecha": "2026-12-13T18:39:23.717384+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.719020+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.720616+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_copia_alterada_no_se_importa_y_registra_fallo (core.test_respaldos.RespaldosTests.test_copia_alterada_no_se_importa_y_registra_fallo) ... ok
+test_copia_en_stream_sin_sql_o_credenciales_persistentes (core.test_respaldos.RespaldosTests.test_copia_en_stream_sin_sql_o_credenciales_persistentes) ... ok
+test_descarga_cifrada_con_manifiesto_y_historial_para_tecnico (core.test_respaldos.RespaldosTests.test_descarga_cifrada_con_manifiesto_y_historial_para_tecnico) ... {"fecha": "2026-12-13T18:39:23.748296+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "ab58d743-7f42-4240-bb91-d1e34f6085f1", "usuario_id": 90}
+ERROR
+test_descarga_requiere_csrf (core.test_respaldos.RespaldosTests.test_descarga_requiere_csrf) ... ERROR
+test_fallo_o_volcado_incompleto_no_deja_copia_parcial (core.test_respaldos.RespaldosTests.test_fallo_o_volcado_incompleto_no_deja_copia_parcial) ... ERROR
+test_manifiesto_alterado_rechazado (core.test_respaldos.RespaldosTests.test_manifiesto_alterado_rechazado) ... ok
+test_no_declara_exito_si_no_se_retira_el_contenedor_de_restauracion (core.test_respaldos.RespaldosTests.test_no_declara_exito_si_no_se_retira_el_contenedor_de_restauracion) ... ERROR
+test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla (core.test_respaldos.RespaldosTests.test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla) ... ERROR
+test_panel_solo_administradores_no_expone_archivos_ni_clave (core.test_respaldos.RespaldosTests.test_panel_solo_administradores_no_expone_archivos_ni_clave) ... ERROR
+test_prueba_se_aisla_y_registra_importacion_y_recuentos (core.test_respaldos.RespaldosTests.test_prueba_se_aisla_y_registra_importacion_y_recuentos) ... ERROR
+test_recuentos_incorrectos_no_marcan_copia_verificada (core.test_respaldos.RespaldosTests.test_recuentos_incorrectos_no_marcan_copia_verificada) ... ERROR
+test_tls_obligatorio_y_secretos_fuera_de_argumentos (core.test_respaldos.RespaldosTests.test_tls_obligatorio_y_secretos_fuera_de_argumentos) ... ok
+test_usuario_comun_no_puede_descargar_ni_ver_historial (core.test_respaldos.RespaldosTests.test_usuario_comun_no_puede_descargar_ni_ver_historial) ... ERROR
+test_administrador_asigna_y_cambia_con_historial (core.test_responsable_privacidad.ResponsablePrivacidadTests.test_administrador_asigna_y_cambia_con_historial) ... ok
+test_debe_cambiar_responsable_antes_de_desactivarlo (core.test_responsable_privacidad.ResponsablePrivacidadTests.test_debe_cambiar_responsable_antes_de_desactivarlo) ... ok
+test_get_no_modifica_y_csrf_es_obligatorio (core.test_responsable_privacidad.ResponsablePrivacidadTests.test_get_no_modifica_y_csrf_es_obligatorio) ... {"fecha": "2026-12-13T18:39:23.818522+00:00", "nivel": "WARNING", "logger": "django.request", "solicitud_id": "319ee1b1-34ad-4b09-8de0-4f2d8fdf3130", "usuario_id": 91}
+{"fecha": "2026-12-13T18:39:23.832060+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "72e1fd2c-ce9f-46d4-8c5f-3e869894c96f", "usuario_id": 91}
+ok
+test_publico_no_recibe_asignacion_ni_datos_internos (core.test_responsable_privacidad.ResponsablePrivacidadTests.test_publico_no_recibe_asignacion_ni_datos_internos) ... ok
+test_rechaza_inactivos_falta_motivo_y_revision_obsoleta (core.test_responsable_privacidad.ResponsablePrivacidadTests.test_rechaza_inactivos_falta_motivo_y_revision_obsoleta) ... {"fecha": "2026-12-13T18:39:23.857903+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.864239+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.871659+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.881437+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.887750+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_tecnico_y_funcionario_solo_ven_actual_sin_formulario_ni_historial (core.test_responsable_privacidad.ResponsablePrivacidadTests.test_tecnico_y_funcionario_solo_ven_actual_sin_formulario_ni_historial) ... {"fecha": "2026-12-13T18:39:23.906325+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:23.914001+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_hu01_bloqueo_al_tercer_intento_y_configuracion_quince_minutos (core.test_trazabilidad.HistoriasBaseTests.test_hu01_bloqueo_al_tercer_intento_y_configuracion_quince_minutos) ... {"fecha": "2026-12-13T18:39:24.250461+00:00", "nivel": "WARNING", "logger": "axes.handlers.database", "solicitud_id": "1fda9b5e-90e1-4f29-81b1-5b03005cf18f"}
+{"fecha": "2026-12-13T18:39:24.415322+00:00", "nivel": "WARNING", "logger": "axes.handlers.database", "solicitud_id": "33241366-e7d2-46dc-9750-5cae14ca9fe7"}
+{"fecha": "2026-12-13T18:39:24.579399+00:00", "nivel": "WARNING", "logger": "axes.handlers.database", "solicitud_id": "f0fbec57-d579-4055-bc29-c3e283577ac5"}
+{"fecha": "2026-12-13T18:39:24.579996+00:00", "nivel": "WARNING", "logger": "axes.handlers.database", "solicitud_id": "f0fbec57-d579-4055-bc29-c3e283577ac5"}
+{"fecha": "2026-12-13T18:39:24.582518+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:24.583872+00:00", "nivel": "WARNING", "logger": "axes.handlers.database", "solicitud_id": "b8e43f75-6e6d-48f2-8105-a87468d1f833"}
+{"fecha": "2026-12-13T18:39:24.584382+00:00", "nivel": "WARNING", "logger": "axes.handlers.database", "solicitud_id": "b8e43f75-6e6d-48f2-8105-a87468d1f833"}
+{"fecha": "2026-12-13T18:39:24.585684+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_hu01_login_valido_invalido_y_cierre_de_sesion (core.test_trazabilidad.HistoriasBaseTests.test_hu01_login_valido_invalido_y_cierre_de_sesion) ... {"fecha": "2026-12-13T18:39:24.838536+00:00", "nivel": "WARNING", "logger": "axes.handlers.database", "solicitud_id": "e25161c9-56b3-40e2-8974-4d7c3a938ea2"}
+ok
+test_hu02_listado_propio_y_detalle_ajeno_rechazado (core.test_trazabilidad.HistoriasBaseTests.test_hu02_listado_propio_y_detalle_ajeno_rechazado) ... {"fecha": "2026-12-13T18:39:24.854750+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_hu03_hu04_creacion_con_autoria_estado_e_historial (core.test_trazabilidad.HistoriasBaseTests.test_hu03_hu04_creacion_con_autoria_estado_e_historial) ... ok
+test_hu05_panel_segun_rol (core.test_trazabilidad.HistoriasBaseTests.test_hu05_panel_segun_rol) ... {"fecha": "2026-12-13T18:39:24.877094+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_hu06_segundo_tecnico_no_reasigna_solicitud_ya_tomada (core.test_trazabilidad.HistoriasBaseTests.test_hu06_segundo_tecnico_no_reasigna_solicitud_ya_tomada) ... {"fecha": "2026-12-13T18:39:24.900624+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_hu07_transicion_fuera_de_orden_no_modifica_estado (core.test_trazabilidad.HistoriasBaseTests.test_hu07_transicion_fuera_de_orden_no_modifica_estado) ... ok
+test_hu07_transiciones_validas_solucion_e_historial (core.test_trazabilidad.HistoriasBaseTests.test_hu07_transiciones_validas_solucion_e_historial) ... ok
+test_hu08_alta_articulo_y_codigo_duplicado_rechazado (core.test_trazabilidad.HistoriasBaseTests.test_hu08_alta_articulo_y_codigo_duplicado_rechazado) ... ok
+test_hu17_pdf_farmacia_rechaza_funcionario_y_anonimo (core.test_trazabilidad.HistoriasBaseTests.test_hu17_pdf_farmacia_rechaza_funcionario_y_anonimo) ... {"fecha": "2026-12-13T18:39:24.981519+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_hu17_pdf_real_respeta_fecha_y_ubicacion (core.test_trazabilidad.HistoriasBaseTests.test_hu17_pdf_real_respeta_fecha_y_ubicacion) ... {"fecha": "2026-12-13T18:39:25.058729+00:00", "nivel": "WARNING", "logger": "xhtml2pdf.parser", "solicitud_id": "27935db8-4588-4c3c-84f5-64badc03950e", "usuario_id": 99}
+ok
+test_cambios_desde_revision_o_usuario_no_admin_impiden_modificar (farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_cambios_desde_revision_o_usuario_no_admin_impiden_modificar) ... ok
+test_consolida_por_lote_preserva_total_ingresos_y_registra_origenes (farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_consolida_por_lote_preserva_total_ingresos_y_registra_origenes) ... ok
+test_desbordamiento_y_lote_vencido_bloquean_toda_la_operacion (farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_desbordamiento_y_lote_vencido_bloquean_toda_la_operacion) ... ok
+test_fallo_durante_centralizacion_revierte_todos_los_cambios (farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_fallo_durante_centralizacion_revierte_todos_los_cambios) ... ok
+test_no_duplica_al_repetir_ni_modifica_plan_de_consulta (farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_no_duplica_al_repetir_ni_modifica_plan_de_consulta) ... ok
+test_si_no_se_puede_respaldar_no_se_modifica_stock (farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_si_no_se_puede_respaldar_no_se_modifica_stock) ... ok
+test_unidad_desconocida_se_conserva_y_queda_para_revision (farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_unidad_desconocida_se_conserva_y_queda_para_revision) ... ok
+test_acepta_coma_utf8_sin_bom_y_campos_entre_comillas (farmacia.test_importacion.ImportacionMedicamentosTests.test_acepta_coma_utf8_sin_bom_y_campos_entre_comillas) ... ok
+test_acepta_encabezados_con_espacios_y_mayusculas (farmacia.test_importacion.ImportacionMedicamentosTests.test_acepta_encabezados_con_espacios_y_mayusculas) ... ok
+test_archivos_sin_datos_o_encabezados_invalidos_se_rechazan (farmacia.test_importacion.ImportacionMedicamentosTests.test_archivos_sin_datos_o_encabezados_invalidos_se_rechazan) ... ok
+test_caducidad_y_propietario_de_la_vista_previa (farmacia.test_importacion.ImportacionMedicamentosTests.test_caducidad_y_propietario_de_la_vista_previa) ... {"fecha": "2026-12-13T18:39:25.148895+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:25.150323+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_codigo_existente_en_inventario_no_se_sobrescribe (farmacia.test_importacion.ImportacionMedicamentosTests.test_codigo_existente_en_inventario_no_se_sobrescribe) ... ok
+test_codigos_repetidos_en_csv_marcan_ambas_filas_y_bloquean_toda_la_carga (farmacia.test_importacion.ImportacionMedicamentosTests.test_codigos_repetidos_en_csv_marcan_ambas_filas_y_bloquean_toda_la_carga) ... ok
+test_columna_de_stock_no_se_ignora_silenciosamente (farmacia.test_importacion.ImportacionMedicamentosTests.test_columna_de_stock_no_se_ignora_silenciosamente) ... ok
+test_columnas_opcionales_pueden_omitirse (farmacia.test_importacion.ImportacionMedicamentosTests.test_columnas_opcionales_pueden_omitirse) ... ok
+test_confirmar_crea_catalogo_y_auditoria_sin_tocar_existencias (farmacia.test_importacion.ImportacionMedicamentosTests.test_confirmar_crea_catalogo_y_auditoria_sin_tocar_existencias) ... ok
+test_datos_invalidos_reportan_error_por_fila (farmacia.test_importacion.ImportacionMedicamentosTests.test_datos_invalidos_reportan_error_por_fila) ... ok
+test_doble_confirmacion_es_idempotente_y_recargar_archivo_no_duplica (farmacia.test_importacion.ImportacionMedicamentosTests.test_doble_confirmacion_es_idempotente_y_recargar_archivo_no_duplica) ... ok
+test_error_a_mitad_de_carga_revierte_todos_los_registros (farmacia.test_importacion.ImportacionMedicamentosTests.test_error_a_mitad_de_carga_revierte_todos_los_registros) ... ok
+test_fila_con_columnas_de_mas_no_puede_importarse (farmacia.test_importacion.ImportacionMedicamentosTests.test_fila_con_columnas_de_mas_no_puede_importarse) ... ok
+test_flujo_web_descarga_subida_revision_y_confirmacion (farmacia.test_importacion.ImportacionMedicamentosTests.test_flujo_web_descarga_subida_revision_y_confirmacion) ... ok
+test_limites_de_tamano_y_cantidad (farmacia.test_importacion.ImportacionMedicamentosTests.test_limites_de_tamano_y_cantidad) ... ok
+test_permisos_y_extension_del_archivo (farmacia.test_importacion.ImportacionMedicamentosTests.test_permisos_y_extension_del_archivo) ... {"fecha": "2026-12-13T18:39:25.250594+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:25.251952+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:25.253180+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:25.254423+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:25.255743+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:25.257024+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_revalida_si_aparece_un_codigo_antes_de_confirmar (farmacia.test_importacion.ImportacionMedicamentosTests.test_revalida_si_aparece_un_codigo_antes_de_confirmar) ... ok
+test_vista_previa_con_error_oculta_confirmacion (farmacia.test_importacion.ImportacionMedicamentosTests.test_vista_previa_con_error_oculta_confirmacion) ... ok
+test_vista_previa_no_crea_medicamentos_ni_stock (farmacia.test_importacion.ImportacionMedicamentosTests.test_vista_previa_no_crea_medicamentos_ni_stock) ... ok
+test_conflictos_excluyen_todas_las_filas_del_grupo (farmacia.test_recepcion_csv.ImportacionParcialTests.test_conflictos_excluyen_todas_las_filas_del_grupo) ... ok
+test_corrige_solo_omitidas_en_otra_carga (farmacia.test_recepcion_csv.ImportacionParcialTests.test_corrige_solo_omitidas_en_otra_carga) ... ok
+test_error_en_subconjunto_revierte_todo (farmacia.test_recepcion_csv.ImportacionParcialTests.test_error_en_subconjunto_revierte_todo) ... ok
+test_filtrar_errores_no_cambia_el_resumen_ni_el_token (farmacia.test_recepcion_csv.ImportacionParcialTests.test_filtrar_errores_no_cambia_el_resumen_ni_el_token) ... ok
+test_importa_solo_validas_audita_y_no_duplica_al_reintentar (farmacia.test_recepcion_csv.ImportacionParcialTests.test_importa_solo_validas_audita_y_no_duplica_al_reintentar) ... ok
+test_no_importa_filas_antes_invalidas_sin_revisarlas (farmacia.test_recepcion_csv.ImportacionParcialTests.test_no_importa_filas_antes_invalidas_sin_revisarlas) ... ok
+test_no_permite_parcial_sin_revision_ni_importar_cero_validas (farmacia.test_recepcion_csv.ImportacionParcialTests.test_no_permite_parcial_sin_revision_ni_importar_cero_validas) ... ok
+test_reporte_preserva_errores_auditoria_y_escapa_formulas (farmacia.test_recepcion_csv.ImportacionParcialTests.test_reporte_preserva_errores_auditoria_y_escapa_formulas) ... {"fecha": "2026-12-13T18:39:25.409578+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_si_cambia_la_validacion_exige_nueva_confirmacion (farmacia.test_recepcion_csv.ImportacionParcialTests.test_si_cambia_la_validacion_exige_nueva_confirmacion) ... ok
+test_web_exige_checkbox_revision_y_rechaza_token_de_otra_carga (farmacia.test_recepcion_csv.ImportacionParcialTests.test_web_exige_checkbox_revision_y_rechaza_token_de_otra_carga) ... ok
+test_catalogo_antiguo_con_stock_sin_unidad_requiere_verificacion_previa (farmacia.test_recepcion_csv.RecepcionCSVTests.test_catalogo_antiguo_con_stock_sin_unidad_requiere_verificacion_previa) ... ok
+test_compara_ids_y_minimos_como_numeros_y_no_como_texto (farmacia.test_recepcion_csv.RecepcionCSVTests.test_compara_ids_y_minimos_como_numeros_y_no_como_texto) ... ok
+test_conserva_datos_historicos_aunque_el_catalogo_cambie (farmacia.test_recepcion_csv.RecepcionCSVTests.test_conserva_datos_historicos_aunque_el_catalogo_cambie) ... ok
+test_datos_inconsistentes_del_mismo_codigo_o_lote_en_csv_son_errores (farmacia.test_recepcion_csv.RecepcionCSVTests.test_datos_inconsistentes_del_mismo_codigo_o_lote_en_csv_son_errores) ... ok
+test_duplicado_dentro_del_archivo_bloquea_la_carga_completa (farmacia.test_recepcion_csv.RecepcionCSVTests.test_duplicado_dentro_del_archivo_bloquea_la_carga_completa) ... ok
+test_error_a_mitad_de_recepciones_revierte_catalogo_lotes_y_stock (farmacia.test_recepcion_csv.RecepcionCSVTests.test_error_a_mitad_de_recepciones_revierte_catalogo_lotes_y_stock) ... ok
+test_flujo_web_muestra_vencimientos_y_permita_consultar_la_carga_en_historial (farmacia.test_recepcion_csv.RecepcionCSVTests.test_flujo_web_muestra_vencimientos_y_permita_consultar_la_carga_en_historial) ... ok
+test_misma_recepcion_csv_y_manual_no_se_pueden_duplicar (farmacia.test_recepcion_csv.RecepcionCSVTests.test_misma_recepcion_csv_y_manual_no_se_pueden_duplicar) ... ok
+test_no_acepta_cambiar_datos_de_medicamento_unidad_o_vencimiento_de_lote (farmacia.test_recepcion_csv.RecepcionCSVTests.test_no_acepta_cambiar_datos_de_medicamento_unidad_o_vencimiento_de_lote) ... ok
+test_nueva_guia_suma_existencias_sin_modificar_la_ficha (farmacia.test_recepcion_csv.RecepcionCSVTests.test_nueva_guia_suma_existencias_sin_modificar_la_ficha) ... ok
+test_otro_archivo_con_la_misma_recepcion_no_duplica_stock (farmacia.test_recepcion_csv.RecepcionCSVTests.test_otro_archivo_con_la_misma_recepcion_no_duplica_stock) ... ok
+test_plantilla_incluye_trazabilidad_y_rechaza_archivo_antiguo_sin_lote (farmacia.test_recepcion_csv.RecepcionCSVTests.test_plantilla_incluye_trazabilidad_y_rechaza_archivo_antiguo_sin_lote) ... ok
+test_registra_catalogo_lote_stock_y_respaldo_en_la_misma_carga (farmacia.test_recepcion_csv.RecepcionCSVTests.test_registra_catalogo_lote_stock_y_respaldo_en_la_misma_carga) ... ok
+test_valida_fechas_ubicacion_cantidad_unidad_y_documento (farmacia.test_recepcion_csv.RecepcionCSVTests.test_valida_fechas_ubicacion_cantidad_unidad_y_documento) ... ok
+test_varios_lotes_y_documentos_reutilizan_el_mismo_medicamento_en_bodega (farmacia.test_recepcion_csv.RecepcionCSVTests.test_varios_lotes_y_documentos_reutilizan_el_mismo_medicamento_en_bodega) ... ok
+test_campos_invalidos_no_crean_datos (farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_campos_invalidos_no_crean_datos) ... ok
+test_codigo_existente_no_modifica_ficha_ni_duplica_stock (farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_codigo_existente_no_modifica_ficha_ni_duplica_stock) ... ok
+test_editar_ficha_no_genera_recepcion (farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_editar_ficha_no_genera_recepcion) ... ok
+test_error_al_recibir_revierte_alta_completa (farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_error_al_recibir_revierte_alta_completa) ... ok
+test_formulario_incluye_datos_de_csv_y_ubicaciones_activas (farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_formulario_incluye_datos_de_csv_y_ubicaciones_activas) ... ok
+test_registro_manual_crea_ficha_lote_stock_y_movimiento (farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_registro_manual_crea_ficha_lote_stock_y_movimiento) ... ok
+test_error_intermedio_revierte_movimientos_saldos_y_eliminaciones (farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_error_intermedio_revierte_movimientos_saldos_y_eliminaciones) ... ok
+test_formulario_general_no_permite_crear_otro_medicamento_huerfano (farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_formulario_general_no_permite_crear_otro_medicamento_huerfano) ... ok
+test_pendiente_desaparece_de_general_y_se_consulta_desde_farmacia (farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_pendiente_desaparece_de_general_y_se_consulta_desde_farmacia) ... ok
+test_plan_modificado_y_usuario_sin_permiso_no_modifican_registros (farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_plan_modificado_y_usuario_sin_permiso_no_modifican_registros) ... ok
+test_retira_solo_vacios_y_conserva_saldos_en_pendientes_sin_sumar_a_farmacia (farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_retira_solo_vacios_y_conserva_saldos_en_pendientes_sin_sumar_a_farmacia) ... ok
+test_segunda_ejecucion_no_elimina_historial_ni_duplica_pendientes (farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_segunda_ejecucion_no_elimina_historial_ni_duplica_pendientes) ... ok
+test_sin_respaldo_no_se_aplica_y_la_consulta_requiere_rol_de_farmacia (farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_sin_respaldo_no_se_aplica_y_la_consulta_requiere_rol_de_farmacia) ... {"fecha": "2026-12-13T18:39:25.994726+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_alta_manual_ignora_destino_manipulado_y_recibe_en_central (farmacia.test_traslados.RecepcionCentralTests.test_alta_manual_ignora_destino_manipulado_y_recibe_en_central) ... ok
+test_central_renombrada_conserva_configuracion_y_no_se_duplican_ubicaciones (farmacia.test_traslados.RecepcionCentralTests.test_central_renombrada_conserva_configuracion_y_no_se_duplican_ubicaciones) ... ok
+test_csv_no_redirige_silenciosamente_otro_destino (farmacia.test_traslados.RecepcionCentralTests.test_csv_no_redirige_silenciosamente_otro_destino) ... ok
+test_entrada_existente_no_permite_cambiar_el_destino_por_post (farmacia.test_traslados.RecepcionCentralTests.test_entrada_existente_no_permite_cambiar_el_destino_por_post) ... ok
+test_formularios_muestran_destino_fijo_y_servicio_rechaza_recepcion_directa_a_anexo (farmacia.test_traslados.RecepcionCentralTests.test_formularios_muestran_destino_fijo_y_servicio_rechaza_recepcion_directa_a_anexo) ... ok
+test_migracion_reutiliza_bodega_existente_sin_duplicar_ni_mover_stock (farmacia.test_traslados.RecepcionCentralTests.test_migracion_reutiliza_bodega_existente_sin_duplicar_ni_mover_stock) ... ok
+test_busqueda_no_ofrece_lotes_sin_saldo_vencidos_o_inactivos (farmacia.test_traslados.TrasladosFarmaciaTests.test_busqueda_no_ofrece_lotes_sin_saldo_vencidos_o_inactivos) ... ok
+test_cantidad_invalida_insuficiente_y_overflow_no_modifican_saldos (farmacia.test_traslados.TrasladosFarmaciaTests.test_cantidad_invalida_insuficiente_y_overflow_no_modifican_saldos) ... ok
+test_central_inactiva_bloquea_operacion_y_no_pierde_stock (farmacia.test_traslados.TrasladosFarmaciaTests.test_central_inactiva_bloquea_operacion_y_no_pierde_stock) ... ok
+test_destino_igual_o_inactivo_y_lote_vencido_rechazados (farmacia.test_traslados.TrasladosFarmaciaTests.test_destino_igual_o_inactivo_y_lote_vencido_rechazados) ... ok
+test_fallo_despues_de_descontar_revierte_stock_y_movimiento (farmacia.test_traslados.TrasladosFarmaciaTests.test_fallo_despues_de_descontar_revierte_stock_y_movimiento) ... ok
+test_flujo_web_doble_post_incluso_al_vaciar_bodega (farmacia.test_traslados.TrasladosFarmaciaTests.test_flujo_web_doble_post_incluso_al_vaciar_bodega) ... ok
+test_lote_o_medicamento_inactivo_y_unidad_desconocida_rechazados (farmacia.test_traslados.TrasladosFarmaciaTests.test_lote_o_medicamento_inactivo_y_unidad_desconocida_rechazados) ... ok
+test_pantalla_muestra_stock_en_selector_y_saldos_por_anexo (farmacia.test_traslados.TrasladosFarmaciaTests.test_pantalla_muestra_stock_en_selector_y_saldos_por_anexo) ... ok
+test_reintento_identico_no_duplica_y_cambiar_datos_exige_nueva_solicitud (farmacia.test_traslados.TrasladosFarmaciaTests.test_reintento_identico_no_duplica_y_cambiar_datos_exige_nueva_solicitud) ... ok
+test_traslada_mismo_lote_y_preserva_total_respaldo_y_copias_historicas (farmacia.test_traslados.TrasladosFarmaciaTests.test_traslada_mismo_lote_y_preserva_total_respaldo_y_copias_historicas) ... ok
+test_entrada_desde_fila_precarga_medicamento_destino_y_lote_correcto (farmacia.tests.EntradaLotesExistentesTests.test_entrada_desde_fila_precarga_medicamento_destino_y_lote_correcto) ... ok
+test_fecha_enviada_por_cliente_no_modifica_la_del_lote (farmacia.tests.EntradaLotesExistentesTests.test_fecha_enviada_por_cliente_no_modifica_la_del_lote) ... ok
+test_lote_de_otro_medicamento_es_rechazado (farmacia.tests.EntradaLotesExistentesTests.test_lote_de_otro_medicamento_es_rechazado) ... ok
+test_lotes_vencidos_o_inactivos_no_son_seleccionables (farmacia.tests.EntradaLotesExistentesTests.test_lotes_vencidos_o_inactivos_no_son_seleccionables) ... ok
+test_pantalla_no_pide_vencimiento_y_preselecciona_lote_unico (farmacia.tests.EntradaLotesExistentesTests.test_pantalla_no_pide_vencimiento_y_preselecciona_lote_unico) ... ok
+test_sin_lotes_muestra_aviso_y_no_crea_un_lote (farmacia.tests.EntradaLotesExistentesTests.test_sin_lotes_muestra_aviso_y_no_crea_un_lote) ... ok
+test_unico_lote_se_carga_sin_fecha_ni_numero_escritos (farmacia.tests.EntradaLotesExistentesTests.test_unico_lote_se_carga_sin_fecha_ni_numero_escritos) ... ok
+test_varios_lotes_exigen_elegir_y_guardan_el_correspondiente (farmacia.tests.EntradaLotesExistentesTests.test_varios_lotes_exigen_elegir_y_guardan_el_correspondiente) ... ok
+test_busca_por_nombre_principio_y_codigo_sin_duplicar_saldos (farmacia.tests.FiltrosFarmaciaTests.test_busca_por_nombre_principio_y_codigo_sin_duplicar_saldos) ... ok
+test_estado_y_existencias_incluyen_medicamentos_sin_registros (farmacia.tests.FiltrosFarmaciaTests.test_estado_y_existencias_incluyen_medicamentos_sin_registros) ... ok
+test_fila_vencida_no_ofrece_registrar_entrada (farmacia.tests.FiltrosFarmaciaTests.test_fila_vencida_no_ofrece_registrar_entrada) ... ok
+test_filtros_invalidos_muestran_error_y_no_amplian_resultados (farmacia.tests.FiltrosFarmaciaTests.test_filtros_invalidos_muestran_error_y_no_amplian_resultados) ... ok
+test_historial_filtra_por_usuario_responsable (farmacia.tests.FiltrosFarmaciaTests.test_historial_filtra_por_usuario_responsable) ... ok
+test_historial_filtra_tipo_ubicacion_y_fechas_inclusivas (farmacia.tests.FiltrosFarmaciaTests.test_historial_filtra_tipo_ubicacion_y_fechas_inclusivas) ... ok
+test_movimientos_respetan_ubicacion_y_busqueda (farmacia.tests.FiltrosFarmaciaTests.test_movimientos_respetan_ubicacion_y_busqueda) ... ok
+test_navegacion_conserva_busqueda_y_ubicacion_sin_fechas_del_historial (farmacia.tests.FiltrosFarmaciaTests.test_navegacion_conserva_busqueda_y_ubicacion_sin_fechas_del_historial) ... ok
+test_paginacion_y_enlaces_conservan_filtros (farmacia.tests.FiltrosFarmaciaTests.test_paginacion_y_enlaces_conservan_filtros) ... ok
+test_responsable_invalido_no_amplia_resultados_del_historial (farmacia.tests.FiltrosFarmaciaTests.test_responsable_invalido_no_amplia_resultados_del_historial) ... ok
+test_ubicacion_filtra_stock_catalogo_panel_y_detalle (farmacia.tests.FiltrosFarmaciaTests.test_ubicacion_filtra_stock_catalogo_panel_y_detalle) ... ok
+test_ubicacion_y_vencimiento_deben_coincidir_en_la_misma_fila (farmacia.tests.FiltrosFarmaciaTests.test_ubicacion_y_vencimiento_deben_coincidir_en_la_misma_fila) ... ok
+test_unidades_utilizables_excluyen_lotes_y_ubicaciones_inactivos (farmacia.tests.FiltrosFarmaciaTests.test_unidades_utilizables_excluyen_lotes_y_ubicaciones_inactivos) ... ok
+test_anonimo_redirigido_al_login (farmacia.tests.PermisosFarmaciaTests.test_anonimo_redirigido_al_login) ... ok
+test_encargado_puede_registrar_entrada_por_post (farmacia.tests.PermisosFarmaciaTests.test_encargado_puede_registrar_entrada_por_post) ... ok
+test_otros_roles_no_pueden_acceder_ni_publicar_directamente (farmacia.tests.PermisosFarmaciaTests.test_otros_roles_no_pueden_acceder_ni_publicar_directamente) ... {"fecha": "2026-12-13T18:39:26.736245+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.737551+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.738820+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.740186+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.741419+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.742644+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.743951+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.745336+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.746762+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.748060+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.749399+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.750668+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.751969+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.753292+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.754575+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.756038+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.757363+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.758578+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.759982+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.761299+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.770681+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.772043+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.773291+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.774568+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.775831+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.777040+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.778252+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.779464+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.780766+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.781960+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.783233+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.784437+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.785662+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.786987+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.788264+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.789491+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.790770+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.792039+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.793740+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.794952+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.803955+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.805263+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.806463+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.807746+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.808994+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.810259+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.811630+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.812854+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.814168+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.815460+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.816724+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.817925+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.819143+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.820455+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.821675+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.822921+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.824187+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.825418+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.826745+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:26.828004+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_roles_acumulados_conservan_acceso_a_farmacia (farmacia.tests.PermisosFarmaciaTests.test_roles_acumulados_conservan_acceso_a_farmacia) ... ok
+test_roles_autorizados_acceden_a_todas_las_paginas (farmacia.tests.PermisosFarmaciaTests.test_roles_autorizados_acceden_a_todas_las_paginas) ... ok
+test_servicio_permite_ambos_roles_y_superusuario (farmacia.tests.PermisosFarmaciaTests.test_servicio_permite_ambos_roles_y_superusuario) ... ok
+test_servicio_rechaza_otros_roles_y_no_crea_stock (farmacia.tests.PermisosFarmaciaTests.test_servicio_rechaza_otros_roles_y_no_crea_stock) ... ok
+test_usuario_inactivo_no_puede_usar_servicio (farmacia.tests.PermisosFarmaciaTests.test_usuario_inactivo_no_puede_usar_servicio) ... ok
+test_cantidad_cero_negativa_o_superior_al_stock_no_modifica_saldos (farmacia.tests.SalidasFarmaciaTests.test_cantidad_cero_negativa_o_superior_al_stock_no_modifica_saldos) ... ok
+test_entrega_a_paciente_descuenta_stock_y_guarda_folio_y_destinatario_opcional (farmacia.tests.SalidasFarmaciaTests.test_entrega_a_paciente_descuenta_stock_y_guarda_folio_y_destinatario_opcional) ... ok
+test_error_al_crear_detalle_revierte_stock_y_movimiento (farmacia.tests.SalidasFarmaciaTests.test_error_al_crear_detalle_revierte_stock_y_movimiento) ... ok
+test_formulario_paciente_muestra_destinatario_opcional (farmacia.tests.SalidasFarmaciaTests.test_formulario_paciente_muestra_destinatario_opcional) ... ok
+test_reintento_con_misma_solicitud_no_descuenta_dos_veces (farmacia.tests.SalidasFarmaciaTests.test_reintento_con_misma_solicitud_no_descuenta_dos_veces) ... ok
+test_botones_y_formularios_accesibles (inventario.test_organizacion.OrganizacionInventarioTests.test_botones_y_formularios_accesibles) ... ok
+test_crea_departamento_y_ubicacion_activos (inventario.test_organizacion.OrganizacionInventarioTests.test_crea_departamento_y_ubicacion_activos) ... ok
+test_protege_consulta_y_creacion_segun_rol (inventario.test_organizacion.OrganizacionInventarioTests.test_protege_consulta_y_creacion_segun_rol) ... {"fecha": "2026-12-13T18:39:27.194490+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.195758+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.200540+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.201843+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_rechaza_duplicados_y_tipo_invalido (inventario.test_organizacion.OrganizacionInventarioTests.test_rechaza_duplicados_y_tipo_invalido) ... ok
+test_articulos_comunes_siguen_permitiendo_entrada_y_salida (inventario.tests.SeparacionFarmaciaTests.test_articulos_comunes_siguen_permitiendo_entrada_y_salida) ... ok
+test_edicion_general_no_permite_modificar_medicamentos (inventario.tests.SeparacionFarmaciaTests.test_edicion_general_no_permite_modificar_medicamentos) ... ok
+test_farmacia_solo_actualiza_existencias_por_lote (inventario.tests.SeparacionFarmaciaTests.test_farmacia_solo_actualiza_existencias_por_lote) ... ok
+test_formularios_rechazan_medicamentos_incluso_por_post (inventario.tests.SeparacionFarmaciaTests.test_formularios_rechazan_medicamentos_incluso_por_post) ... ok
+test_panel_separa_saldos_y_advierte_existencias_antiguas (inventario.tests.SeparacionFarmaciaTests.test_panel_separa_saldos_y_advierte_existencias_antiguas) ... ERROR
+test_servicios_rechazan_medicamentos_sin_modificar_saldos (inventario.tests.SeparacionFarmaciaTests.test_servicios_rechazan_medicamentos_sin_modificar_saldos) ... ok
+test_acciones_precargan_articulo_y_ubicacion (inventario.tests.UsabilidadInventarioTests.test_acciones_precargan_articulo_y_ubicacion) ... ok
+test_ajuste_negativo_respeta_saldo_y_suma_funciona_sin_stock_previo (inventario.tests.UsabilidadInventarioTests.test_ajuste_negativo_respeta_saldo_y_suma_funciona_sin_stock_previo) ... ok
+test_busqueda_por_codigo_con_ubicacion_y_categoria (inventario.tests.UsabilidadInventarioTests.test_busqueda_por_codigo_con_ubicacion_y_categoria) ... ok
+test_catalogo_busqueda_estado_y_paginacion (inventario.tests.UsabilidadInventarioTests.test_catalogo_busqueda_estado_y_paginacion) ... ok
+test_confirmacion_salida_muestra_saldo_real (inventario.tests.UsabilidadInventarioTests.test_confirmacion_salida_muestra_saldo_real) ... ok
+test_filtros_invalidos_no_amplian_resultados (inventario.tests.UsabilidadInventarioTests.test_filtros_invalidos_no_amplian_resultados) ... ok
+test_funcionario_no_puede_consultar_ni_modificar_inventario (inventario.tests.UsabilidadInventarioTests.test_funcionario_no_puede_consultar_ni_modificar_inventario) ... {"fecha": "2026-12-13T18:39:27.495763+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.497239+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.498588+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.499890+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.501205+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.502459+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.503743+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.506337+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.507745+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.509129+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.510379+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.511631+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.512881+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.514124+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.515670+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.517149+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_historial_filtra_nombre_codigo_origen_destino_tipo_y_responsable (inventario.tests.UsabilidadInventarioTests.test_historial_filtra_nombre_codigo_origen_destino_tipo_y_responsable) ... ok
+test_historial_incluye_todo_el_dia_segun_zona_local (inventario.tests.UsabilidadInventarioTests.test_historial_incluye_todo_el_dia_segun_zona_local) ... ok
+test_salida_excesiva_muestra_error_y_no_descuenta (inventario.tests.UsabilidadInventarioTests.test_salida_excesiva_muestra_error_y_no_descuenta) ... ok
+test_salida_no_ofrece_articulos_sin_existencias_en_origen (inventario.tests.UsabilidadInventarioTests.test_salida_no_ofrece_articulos_sin_existencias_en_origen) ... ok
+test_stock_bajo_excluye_agotados_en_panel_consulta_y_modelo (inventario.tests.UsabilidadInventarioTests.test_stock_bajo_excluye_agotados_en_panel_consulta_y_modelo) ... ok
+test_transferencia_a_misma_ubicacion_no_genera_movimiento (inventario.tests.UsabilidadInventarioTests.test_transferencia_a_misma_ubicacion_no_genera_movimiento) ... ok
+test_transferencia_actualiza_ambos_saldos_y_muestra_confirmacion (inventario.tests.UsabilidadInventarioTests.test_transferencia_actualiza_ambos_saldos_y_muestra_confirmacion) ... ok
+test_crud_de_los_tres_catalogos (usuarios.test_catalogos.CatalogosAdministracionTests.test_crud_de_los_tres_catalogos) ... ok
+test_desactivar_categoria_en_uso_y_reactivar (usuarios.test_catalogos.CatalogosAdministracionTests.test_desactivar_categoria_en_uso_y_reactivar) ... ok
+test_desactivar_conserva_departamento_y_ubicacion_de_usuario (usuarios.test_catalogos.CatalogosAdministracionTests.test_desactivar_conserva_departamento_y_ubicacion_de_usuario) ... ok
+test_filtros_y_nombres_duplicados (usuarios.test_catalogos.CatalogosAdministracionTests.test_filtros_y_nombres_duplicados) ... ok
+test_historial_tiene_pestana_activa_y_navegacion (usuarios.test_catalogos.CatalogosAdministracionTests.test_historial_tiene_pestana_activa_y_navegacion) ... {"fecha": "2026-12-13T18:39:27.932021+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_pestanas_en_administracion_y_usuarios (usuarios.test_catalogos.CatalogosAdministracionTests.test_pestanas_en_administracion_y_usuarios) ... ok
+test_relacion_uno_a_uno_se_muestra_como_registro_en_uso (usuarios.test_catalogos.CatalogosAdministracionTests.test_relacion_uno_a_uno_se_muestra_como_registro_en_uso) ... ok
+test_solo_administradores_y_sin_cambios_por_get (usuarios.test_catalogos.CatalogosAdministracionTests.test_solo_administradores_y_sin_cambios_por_get) ... {"fecha": "2026-12-13T18:39:27.966384+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.969580+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.970843+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.972256+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.973507+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:27.974712+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_ubicacion_con_stock_conserva_saldos (usuarios.test_catalogos.CatalogosAdministracionTests.test_ubicacion_con_stock_conserva_saldos) ... ok
+test_alta_con_clave_fuerte_hash_y_cambio_obligatorio (usuarios.test_claves.ClavesUsuarioTests.test_alta_con_clave_fuerte_hash_y_cambio_obligatorio) ... ok
+test_alta_google_conserva_clave_inutilizable (usuarios.test_claves.ClavesUsuarioTests.test_alta_google_conserva_clave_inutilizable) ... ok
+test_autorizacion_vencida_o_sin_casilla_no_habilita_clave_debil (usuarios.test_claves.ClavesUsuarioTests.test_autorizacion_vencida_o_sin_casilla_no_habilita_clave_debil) ... ok
+test_cambio_definitivo_valida_actual_fortaleza_y_diferencia (usuarios.test_claves.ClavesUsuarioTests.test_cambio_definitivo_valida_actual_fortaleza_y_diferencia) ... ok
+test_csrf_en_creacion_cambio_y_restablecimiento (usuarios.test_claves.ClavesUsuarioTests.test_csrf_en_creacion_cambio_y_restablecimiento) ... {"fecha": "2026-12-13T18:39:29.481058+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "20704cd0-050c-4fdc-8d36-5b93e3bf3e51", "usuario_id": 131}
+{"fecha": "2026-12-13T18:39:29.483303+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "fc01d0eb-318d-4e0f-b4e6-ed4ed35530c0", "usuario_id": 131}
+{"fecha": "2026-12-13T18:39:29.484515+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "309bced4-7d69-4a41-97c3-5e997576ef61", "usuario_id": 131}
+ok
+test_debil_requiere_revision_y_confirmacion_sin_mostrar_clave (usuarios.test_claves.ClavesUsuarioTests.test_debil_requiere_revision_y_confirmacion_sin_mostrar_clave) ... ok
+test_editar_usuario_no_modifica_clave (usuarios.test_claves.ClavesUsuarioTests.test_editar_usuario_no_modifica_clave) ... ok
+test_forzado_bloquea_modulos_post_y_rutas_alternativas (usuarios.test_claves.ClavesUsuarioTests.test_forzado_bloquea_modulos_post_y_rutas_alternativas) ... ok
+test_login_con_clave_temporal_exige_cambio (usuarios.test_claves.ClavesUsuarioTests.test_login_con_clave_temporal_exige_cambio) ... ok
+test_no_administrador_no_crea_ni_restablece (usuarios.test_claves.ClavesUsuarioTests.test_no_administrador_no_crea_ni_restablece) ... {"fecha": "2026-12-13T18:39:30.065747+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:30.067630+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:30.068814+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_no_autoriza_clave_vacia_o_confirmacion_distinta (usuarios.test_claves.ClavesUsuarioTests.test_no_autoriza_clave_vacia_o_confirmacion_distinta) ... ok
+test_reset_habilita_clave_local_para_cuenta_google_sin_cambiar_roles (usuarios.test_claves.ClavesUsuarioTests.test_reset_habilita_clave_local_para_cuenta_google_sin_cambiar_roles) ... ok
+test_restablecimiento_debil_y_revocacion_de_sesion_anterior (usuarios.test_claves.ClavesUsuarioTests.test_restablecimiento_debil_y_revocacion_de_sesion_anterior) ... ok
+test_token_no_sirve_para_otra_clave_usuario_o_administrador (usuarios.test_claves.ClavesUsuarioTests.test_token_no_sirve_para_otra_clave_usuario_o_administrador) ... ok
+test_usuarios_google_sin_clave_reciben_indicacion_para_habilitarla (usuarios.test_claves.ClavesUsuarioTests.test_usuarios_google_sin_clave_reciben_indicacion_para_habilitarla) ... ok
+test_baja_reasigna_abiertas_sin_cambiar_estado_solucion_ni_autoria (usuarios.test_desvinculacion.DesvinculacionTests.test_baja_reasigna_abiertas_sin_cambiar_estado_solucion_ni_autoria) ... ok
+test_baja_revoca_todas_las_sesiones_incluso_despues_de_reactivar (usuarios.test_desvinculacion.DesvinculacionTests.test_baja_revoca_todas_las_sesiones_incluso_despues_de_reactivar) ... ok
+test_edicion_no_permite_saltar_desvinculacion_ni_retirar_rol_con_pendientes (usuarios.test_desvinculacion.DesvinculacionTests.test_edicion_no_permite_saltar_desvinculacion_ni_retirar_rol_con_pendientes) ... ok
+test_funcionario_asignado_por_error_no_puede_modificar_solicitudes (usuarios.test_desvinculacion.DesvinculacionTests.test_funcionario_asignado_por_error_no_puede_modificar_solicitudes) ... {"fecha": "2026-12-13T18:39:30.563252+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:30.564964+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:30.566642+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:30.568228+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_no_se_puede_desactivar_dos_veces (usuarios.test_desvinculacion.DesvinculacionTests.test_no_se_puede_desactivar_dos_veces) ... ok
+test_otro_rol_no_puede_desactivar_ni_forzar_reasignacion (usuarios.test_desvinculacion.DesvinculacionTests.test_otro_rol_no_puede_desactivar_ni_forzar_reasignacion) ... {"fecha": "2026-12-13T18:39:30.581191+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:30.584204+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_panel_y_urls_restringen_detalle_a_responsable_o_administrador (usuarios.test_desvinculacion.DesvinculacionTests.test_panel_y_urls_restringen_detalle_a_responsable_o_administrador) ... {"fecha": "2026-12-13T18:39:30.601885+00:00", "nivel": "WARNING", "logger": "django.request"}
+{"fecha": "2026-12-13T18:39:30.603675+00:00", "nivel": "WARNING", "logger": "django.request"}
+ok
+test_pantalla_get_solo_revisa_y_post_requiere_confirmacion_y_csrf (usuarios.test_desvinculacion.DesvinculacionTests.test_pantalla_get_solo_revisa_y_post_requiere_confirmacion_y_csrf) ... {"fecha": "2026-12-13T18:39:30.674591+00:00", "nivel": "WARNING", "logger": "django.security.csrf", "solicitud_id": "2c0c7671-ad09-4705-b7a9-efcd46d72188", "usuario_id": 137}
+ok
+test_reemplazo_invalido_no_realiza_cambios_parciales (usuarios.test_desvinculacion.DesvinculacionTests.test_reemplazo_invalido_no_realiza_cambios_parciales) ... ok
+test_sin_pendientes_permite_baja_sin_reemplazo (usuarios.test_desvinculacion.DesvinculacionTests.test_sin_pendientes_permite_baja_sin_reemplazo) ... ok
+test_tecnico_puede_tomar_pendiente_y_entonces_ver_detalle (usuarios.test_desvinculacion.DesvinculacionTests.test_tecnico_puede_tomar_pendiente_y_entonces_ver_detalle) ... ok
+test_enlaces_tecnicos_aparecen_una_sola_vez_segun_roles (usuarios.test_navegacion.MenuTecnicoTests.test_enlaces_tecnicos_aparecen_una_sola_vez_segun_roles) ... ok
+test_cuenta_autorizada_conserva_inicio_de_sesion_local (usuarios.test_registro.RegistroCerradoTests.test_cuenta_autorizada_conserva_inicio_de_sesion_local) ... ok
+test_google_sigue_vinculando_solo_cuentas_autorizadas (usuarios.test_registro.RegistroCerradoTests.test_google_sigue_vinculando_solo_cuentas_autorizadas) ... ok
+test_registro_publico_no_ofrece_formulario_ni_crea_cuenta (usuarios.test_registro.RegistroCerradoTests.test_registro_publico_no_ofrece_formulario_ni_crea_cuenta) ... ok
+test_cookies_segun_entorno (config.tests.CookiesSegurasTests.test_cookies_segun_entorno) ... ok
+test_fallo_auditoria_revierte_creacion_catalogo_en_autocommit_real (core.test_auditoria.AuditoriaAtomicidadTests.test_fallo_auditoria_revierte_creacion_catalogo_en_autocommit_real) ... {"fecha": "2026-12-13T18:39:31.005163+00:00", "nivel": "INFO", "logger": "cesfam.auditoria", "origen": "SISTEMA", "modulo": "usuarios", "accion": "CREAR", "resultado": "COMPLETADA", "modelo": "usuarios.usuario", "objeto_id": "145", "evento_id": 2367, "vista": "", "solicitud_id": "f2bf88db-355c-495d-927c-341df4a44d7e"}
+{"fecha": "2026-12-13T18:39:31.007548+00:00", "nivel": "INFO", "logger": "cesfam.auditoria", "usuario_id": 145, "origen": "SISTEMA", "modulo": "usuarios", "accion": "INICIO_SESION", "resultado": "COMPLETADA", "modelo": "", "objeto_id": "", "evento_id": 2368, "vista": "", "solicitud_id": "195c0387-e174-4e06-bb53-e3bafb64de29"}
+{"fecha": "2026-12-13T18:39:31.013589+00:00", "nivel": "ERROR", "logger": "django.request", "solicitud_id": "67a01577-0856-4eeb-a18e-b70e23443550", "usuario_id": 145, "excepcion": "RuntimeError", "pila": ["contextlib.py:81:inner", "decorators.py:59:_view_wrapper", "views.py:168:crear_categoria", "models.py:554:save", "base.py:902:save", "base.py:1023:save_base", "dispatcher.py:189:send", "auditoria_signals.py:101:registrar_cambio", "auditoria.py:31:registrar_evento", "mock.py:1139:__call__", "mock.py:1143:_mock_call", "mock.py:1198:_execute_mock_call"]}
+{"fecha": "2026-12-13T18:39:31.014923+00:00", "nivel": "WARNING", "logger": "cesfam.auditoria", "accion": "AUDITORIA_NO_DISPONIBLE", "resultado": "FALLIDA", "solicitud_id": "67a01577-0856-4eeb-a18e-b70e23443550", "usuario_id": 145}
+ok
+test_fallo_del_diagnostico_no_convierte_un_cambio_confirmado_en_error (core.test_auditoria.AuditoriaAtomicidadTests.test_fallo_del_diagnostico_no_convierte_un_cambio_confirmado_en_error) ... {"fecha": "2026-12-13T18:39:31.036477+00:00", "nivel": "ERROR", "logger": "django.db.backends.base", "excepcion": "RuntimeError", "pila": ["base.py:760:run_and_clear_commit_hooks", "auditoria.py:36:<lambda>", "mock.py:1139:__call__", "mock.py:1143:_mock_call", "mock.py:1198:_execute_mock_call"]}
+ok
+test_error_de_auditoria_no_guarda_categoria (usuarios.test_catalogos.CatalogosAtomicidadTests.test_error_de_auditoria_no_guarda_categoria) ... {"fecha": "2026-12-13T18:39:31.056473+00:00", "nivel": "INFO", "logger": "cesfam.auditoria", "origen": "SISTEMA", "modulo": "usuarios", "accion": "CREAR", "resultado": "COMPLETADA", "modelo": "usuarios.usuario", "objeto_id": "146", "evento_id": 2370, "vista": "", "solicitud_id": "82d54b42-df42-443f-958b-19b967d10dfb"}
+{"fecha": "2026-12-13T18:39:31.059079+00:00", "nivel": "INFO", "logger": "cesfam.auditoria", "usuario_id": 146, "origen": "SISTEMA", "modulo": "usuarios", "accion": "INICIO_SESION", "resultado": "COMPLETADA", "modelo": "", "objeto_id": "", "evento_id": 2371, "vista": "", "solicitud_id": "8a0685f6-2202-4c12-9152-2aafe28ec275"}
+{"fecha": "2026-12-13T18:39:31.065316+00:00", "nivel": "ERROR", "logger": "django.request", "solicitud_id": "4bdb00ad-afd9-4fb5-8677-44934ac9d222", "usuario_id": 146, "excepcion": "RuntimeError", "pila": ["decorators.py:59:_view_wrapper", "http.py:64:inner", "catalogos_views.py:99:catalogo", "models.py:554:save", "base.py:902:save", "base.py:1023:save_base", "dispatcher.py:189:send", "auditoria_signals.py:101:registrar_cambio", "auditoria.py:31:registrar_evento", "mock.py:1139:__call__", "mock.py:1143:_mock_call", "mock.py:1198:_execute_mock_call"]}
+{"fecha": "2026-12-13T18:39:31.066068+00:00", "nivel": "WARNING", "logger": "cesfam.auditoria", "accion": "AUDITORIA_NO_DISPONIBLE", "resultado": "FALLIDA", "solicitud_id": "4bdb00ad-afd9-4fb5-8677-44934ac9d222", "usuario_id": 146}
+ok
+
+======================================================================
+ERROR: test_bloqueo_exclusivo_e_interrupcion_no_se_presenta_como_exito (core.test_programacion_respaldos.ProgramacionRespaldosTests.test_bloqueo_exclusivo_e_interrupcion_no_se_presenta_como_exito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_programacion_respaldos.py", line 153, in test_bloqueo_exclusivo_e_interrupcion_no_se_presenta_como_exito
+    self.assertIn("Otro proceso", ejecutar_turno(ahora=self.ahora))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/respaldo_programacion.py", line 191, in ejecutar_turno
+    ejecucion.respaldo = copia
+    ^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/fields/related_descriptors.py", line 291, in __set__
+    raise ValueError(
+ValueError: Cannot assign "<MagicMock name='crear_respaldo()' id='4516242752'>": "EjecucionProgramadaRespaldo.respaldo" must be a "RespaldoBase" instance.
+
+======================================================================
+ERROR: test_descarga_cifrada_con_manifiesto_y_historial_para_tecnico (core.test_respaldos.RespaldosTests.test_descarga_cifrada_con_manifiesto_y_historial_para_tecnico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 215, in test_descarga_cifrada_con_manifiesto_y_historial_para_tecnico
+    registro = DescargaRespaldo.objects.get()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 631, in get
+    num = len(clone)
+          ^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 368, in __len__
+    self._fetch_all()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1626, in execute_sql
+    cursor.close()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 142, in close
+    self._discard()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 134, in _discard
+    while con.next_result() == 0:  # -1 means no more data.
+          ^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2006, '')
+
+======================================================================
+ERROR: test_descarga_requiere_csrf (core.test_respaldos.RespaldosTests.test_descarga_requiere_csrf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 232, in test_descarga_requiere_csrf
+    copia = self.copia()
+            ^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 50, in copia
+    return crear_respaldo(crear_clave=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/respaldos.py", line 144, in crear_respaldo
+    return RespaldoBase.objects.create(id=identificador, motor=meta["motor"], version_origen=meta["version"][:120],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 665, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 988, in save_base
+    pre_save.send(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/dispatch/dispatcher.py", line 189, in send
+    response = receiver(signal=self, sender=sender, **named)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/auditoria_signals.py", line 72, in recordar
+    anterior = consulta.filter(pk=instance.pk).first() if instance.pk else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1106, in first
+    for obj in queryset[:1]:
+               ~~~~~~~~^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 386, in __iter__
+    self._fetch_all()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1626, in execute_sql
+    cursor.close()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 142, in close
+    self._discard()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 134, in _discard
+    while con.next_result() == 0:  # -1 means no more data.
+          ^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2006, '')
+
+======================================================================
+ERROR: test_fallo_o_volcado_incompleto_no_deja_copia_parcial (core.test_respaldos.RespaldosTests.test_fallo_o_volcado_incompleto_no_deja_copia_parcial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 106, in test_fallo_o_volcado_incompleto_no_deja_copia_parcial
+    self.assertFalse(RespaldoBase.objects.exists())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1298, in exists
+    return self.query.has_results(using=self.db)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/query.py", line 676, in has_results
+    return compiler.has_results()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1591, in has_results
+    return bool(self.execute_sql(SINGLE))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1626, in execute_sql
+    cursor.close()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 142, in close
+    self._discard()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 134, in _discard
+    while con.next_result() == 0:  # -1 means no more data.
+          ^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2006, '')
+
+======================================================================
+ERROR: test_no_declara_exito_si_no_se_retira_el_contenedor_de_restauracion (core.test_respaldos.RespaldosTests.test_no_declara_exito_si_no_se_retira_el_contenedor_de_restauracion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 163, in test_no_declara_exito_si_no_se_retira_el_contenedor_de_restauracion
+    copia = self.copia()
+            ^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 50, in copia
+    return crear_respaldo(crear_clave=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/respaldos.py", line 144, in crear_respaldo
+    return RespaldoBase.objects.create(id=identificador, motor=meta["motor"], version_origen=meta["version"][:120],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 665, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 988, in save_base
+    pre_save.send(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/dispatch/dispatcher.py", line 189, in send
+    response = receiver(signal=self, sender=sender, **named)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/auditoria_signals.py", line 72, in recordar
+    anterior = consulta.filter(pk=instance.pk).first() if instance.pk else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1106, in first
+    for obj in queryset[:1]:
+               ~~~~~~~~^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 386, in __iter__
+    self._fetch_all()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1626, in execute_sql
+    cursor.close()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 142, in close
+    self._discard()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 134, in _discard
+    while con.next_result() == 0:  # -1 means no more data.
+          ^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2006, '')
+
+======================================================================
+ERROR: test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla (core.test_respaldos.RespaldosTests.test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 240, in test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla
+    admin = get_user_model().objects.create_user(email="admin-panel@example.com", is_superuser=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/usuarios/managers.py", line 29, in create_user
+    return self._create_user(
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/usuarios/managers.py", line 21, in _create_user
+    usuario.save(using=self._db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/contrib/auth/base_user.py", line 65, in save
+    super().save(*args, **kwargs)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1008, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1210, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1873, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1882, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+======================================================================
+ERROR: test_panel_solo_administradores_no_expone_archivos_ni_clave (core.test_respaldos.RespaldosTests.test_panel_solo_administradores_no_expone_archivos_ni_clave)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 240, in test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla
+    admin = get_user_model().objects.create_user(email="admin-panel@example.com", is_superuser=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/usuarios/managers.py", line 29, in create_user
+    return self._create_user(
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/usuarios/managers.py", line 21, in _create_user
+    usuario.save(using=self._db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/contrib/auth/base_user.py", line 65, in save
+    super().save(*args, **kwargs)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1008, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1210, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1873, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1882, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 185, in test_panel_solo_administradores_no_expone_archivos_ni_clave
+    copia = self.copia()
+            ^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 50, in copia
+    return crear_respaldo(crear_clave=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/respaldos.py", line 144, in crear_respaldo
+    return RespaldoBase.objects.create(id=identificador, motor=meta["motor"], version_origen=meta["version"][:120],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 665, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 988, in save_base
+    pre_save.send(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/dispatch/dispatcher.py", line 189, in send
+    response = receiver(signal=self, sender=sender, **named)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/auditoria_signals.py", line 72, in recordar
+    anterior = consulta.filter(pk=instance.pk).first() if instance.pk else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1106, in first
+    for obj in queryset[:1]:
+               ~~~~~~~~^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 386, in __iter__
+    self._fetch_all()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1626, in execute_sql
+    cursor.close()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 142, in close
+    self._discard()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 134, in _discard
+    while con.next_result() == 0:  # -1 means no more data.
+          ^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2006, '')
+
+======================================================================
+ERROR: test_prueba_se_aisla_y_registra_importacion_y_recuentos (core.test_respaldos.RespaldosTests.test_prueba_se_aisla_y_registra_importacion_y_recuentos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 240, in test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla
+    admin = get_user_model().objects.create_user(email="admin-panel@example.com", is_superuser=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/usuarios/managers.py", line 29, in create_user
+    return self._create_user(
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/usuarios/managers.py", line 21, in _create_user
+    usuario.save(using=self._db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/contrib/auth/base_user.py", line 65, in save
+    super().save(*args, **kwargs)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1008, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1210, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1873, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1882, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 123, in test_prueba_se_aisla_y_registra_importacion_y_recuentos
+    copia = self.copia()
+            ^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 50, in copia
+    return crear_respaldo(crear_clave=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/respaldos.py", line 144, in crear_respaldo
+    return RespaldoBase.objects.create(id=identificador, motor=meta["motor"], version_origen=meta["version"][:120],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 665, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 988, in save_base
+    pre_save.send(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/dispatch/dispatcher.py", line 189, in send
+    response = receiver(signal=self, sender=sender, **named)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/auditoria_signals.py", line 72, in recordar
+    anterior = consulta.filter(pk=instance.pk).first() if instance.pk else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1106, in first
+    for obj in queryset[:1]:
+               ~~~~~~~~^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 386, in __iter__
+    self._fetch_all()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1626, in execute_sql
+    cursor.close()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 142, in close
+    self._discard()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 134, in _discard
+    while con.next_result() == 0:  # -1 means no more data.
+          ^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2006, '')
+
+======================================================================
+ERROR: test_recuentos_incorrectos_no_marcan_copia_verificada (core.test_respaldos.RespaldosTests.test_recuentos_incorrectos_no_marcan_copia_verificada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 240, in test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla
+    admin = get_user_model().objects.create_user(email="admin-panel@example.com", is_superuser=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/usuarios/managers.py", line 29, in create_user
+    return self._create_user(
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/usuarios/managers.py", line 21, in _create_user
+    usuario.save(using=self._db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/contrib/auth/base_user.py", line 65, in save
+    super().save(*args, **kwargs)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1008, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1210, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1873, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1882, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 138, in test_recuentos_incorrectos_no_marcan_copia_verificada
+    copia = self.copia()
+            ^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 50, in copia
+    return crear_respaldo(crear_clave=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/respaldos.py", line 144, in crear_respaldo
+    return RespaldoBase.objects.create(id=identificador, motor=meta["motor"], version_origen=meta["version"][:120],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 665, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 988, in save_base
+    pre_save.send(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/dispatch/dispatcher.py", line 189, in send
+    response = receiver(signal=self, sender=sender, **named)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/auditoria_signals.py", line 72, in recordar
+    anterior = consulta.filter(pk=instance.pk).first() if instance.pk else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1106, in first
+    for obj in queryset[:1]:
+               ~~~~~~~~^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 386, in __iter__
+    self._fetch_all()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1626, in execute_sql
+    cursor.close()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 142, in close
+    self._discard()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 134, in _discard
+    while con.next_result() == 0:  # -1 means no more data.
+          ^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2006, '')
+
+======================================================================
+ERROR: test_usuario_comun_no_puede_descargar_ni_ver_historial (core.test_respaldos.RespaldosTests.test_usuario_comun_no_puede_descargar_ni_ver_historial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 240, in test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla
+    admin = get_user_model().objects.create_user(email="admin-panel@example.com", is_superuser=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/usuarios/managers.py", line 29, in create_user
+    return self._create_user(
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/usuarios/managers.py", line 21, in _create_user
+    usuario.save(using=self._db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/contrib/auth/base_user.py", line 65, in save
+    super().save(*args, **kwargs)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1008, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 1210, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1873, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1882, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/utils.py", line 99, in _execute
+    self.db.validate_no_broken_transaction()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 521, in validate_no_broken_transaction
+    raise TransactionManagementError(
+django.db.transaction.TransactionManagementError: An error occurred in the current transaction. You can't execute queries until the end of the 'atomic' block.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 223, in test_usuario_comun_no_puede_descargar_ni_ver_historial
+    copia = self.copia()
+            ^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/test_respaldos.py", line 50, in copia
+    return crear_respaldo(crear_clave=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/respaldos.py", line 144, in crear_respaldo
+    return RespaldoBase.objects.create(id=identificador, motor=meta["motor"], version_origen=meta["version"][:120],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 665, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/base.py", line 988, in save_base
+    pre_save.send(
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/dispatch/dispatcher.py", line 189, in send
+    response = receiver(signal=self, sender=sender, **named)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/core/auditoria_signals.py", line 72, in recordar
+    anterior = consulta.filter(pk=instance.pk).first() if instance.pk else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1106, in first
+    for obj in queryset[:1]:
+               ~~~~~~~~^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 386, in __iter__
+    self._fetch_all()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1626, in execute_sql
+    cursor.close()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 142, in close
+    self._discard()
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 134, in _discard
+    while con.next_result() == 0:  # -1 means no more data.
+          ^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2006, '')
+
+======================================================================
+ERROR: test_panel_separa_saldos_y_advierte_existencias_antiguas (inventario.tests.SeparacionFarmaciaTests.test_panel_separa_saldos_y_advierte_existencias_antiguas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/inventario/tests.py", line 111, in test_panel_separa_saldos_y_advierte_existencias_antiguas
+    self.assertEqual(response.context["total_articulos"], 1)
+                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/test/utils.py", line 84, in __getitem__
+    raise KeyError(key)
+KeyError: 'total_articulos'
+
+----------------------------------------------------------------------
+Ran 331 tests in 9.937s
+
+FAILED (errors=11)
+Destroying test database for alias 'default' ('test_sigri_qa')...
+ OK

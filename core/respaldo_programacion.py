@@ -112,7 +112,8 @@ def bloqueo_programador():
         import hashlib
         nombre = "cesfam.backup." + hashlib.sha256(connection.settings_dict["NAME"].encode()).hexdigest()[:40]
         with connection.cursor() as cursor:
-            cursor.execute("SELECT GET_LOCK(%s, 0)", [nombre])
+            # MySQL permite reentrar en la misma conexión; un turno anidado debe rechazarse.
+            cursor.execute("SELECT IF(IS_USED_LOCK(%s) = CONNECTION_ID(), 0, GET_LOCK(%s, 0))", [nombre, nombre])
             adquirido = cursor.fetchone()[0] == 1
         try:
             yield adquirido

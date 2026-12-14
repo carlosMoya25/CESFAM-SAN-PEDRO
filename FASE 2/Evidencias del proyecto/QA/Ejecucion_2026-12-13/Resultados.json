@@ -1,0 +1,1379 @@
+{
+  "inicio_chile": "2026-12-13T15:24:13.386946-03:00",
+  "fin_chile": "2026-12-13T15:24:24.891885-03:00",
+  "revision_base": "45f734e5dbc5c74d210f65bb9c3e2bc068b6ea4a",
+  "cambios_locales_de_prueba": [
+    "core/test_trazabilidad.py"
+  ],
+  "python": "3.12.13",
+  "django": "5.2.17",
+  "base": "SQLite en memoria, aislada; ATOMIC_REQUESTS=True",
+  "credenciales_reales": false,
+  "vps_modificado": false,
+  "limitacion": "No valida concurrencia ni bloqueos de filas de MySQL; no valida Google OAuth real ni aceptación de usuarios.",
+  "total": 331,
+  "conteos": {
+    "APROBADA": 330,
+    "FALLO": 0,
+    "ERROR": 1,
+    "OMITIDA": 0
+  },
+  "sha256_pruebas": {
+    "config/tests.py": "51d88f1c763e02a2c187f33f59b0ff2f3651b7de2c60d25a0672017015bd301a",
+    "core/test_admin_trazabilidad.py": "3248f3104cb35c0f19fb1558ad173af4fb7a9c17c6dbf4f40bdc455f1c9f007c",
+    "core/test_auditoria.py": "a42e754f44b7a5c945b64a3801d34270444f38d23f7c0fcb26fcf35699147022",
+    "core/test_canal.py": "69ca7a3ee28c10aeace4f84d4cc661c09ce1f3e53c6c7d347ba4ab7172ce8b02",
+    "core/test_conservacion.py": "8426bc800a0efdda91d70647d96d1f4c648bb26aaa883a639303ddebe0338d9d",
+    "core/test_derechos.py": "0cce9a36b40ba7870d79029f8bfb2fae69305822857000ed149bef7ac6305dd1",
+    "core/test_errores.py": "422a3ff7ef6eecdafc3b4e185b59eba4fc408cb6fc42a165e9fed99cf4b4f00f",
+    "core/test_politica_respaldos.py": "c6aeec08c12ed8aba3c0124f88864195b5f92e1d45708764076528a4f2d61089",
+    "core/test_privacidad.py": "2c946fdcd6242f6554d8c37580e0048f42342429b093d55b65534704af35eb9d",
+    "core/test_programacion_respaldos.py": "0f4d248657f31730259f4872df34a4f10c9969c40c77f9a5363de1c6ac621142",
+    "core/test_respaldos.py": "ce10ba2cff416f16bfc759b662a76138de0100ed2823b92e6bf48095ca5bc175",
+    "core/test_responsable_privacidad.py": "efc27c2f976e820f7435de1fdadf39dc30c6bd08de8023ea689090f06b8af8ca",
+    "core/test_trazabilidad.py": "5c5ca9ca72c31bef3fc42213076403710f399e01d83f701cfa6fbfa3be1047a7",
+    "core/tests.py": "9ab6c6191360e63c1b4c9b5659aef348a743c9e078be68190917369e4e9563e8",
+    "farmacia/test_centralizacion.py": "baa09c099539416bf6b9d9d01818ad591e52a54ae92080c6ab0d84993cf66a4f",
+    "farmacia/test_importacion.py": "73720269f71d414383732830df8fc6a272f3cc56de0e172ab19583db7655db4b",
+    "farmacia/test_recepcion_csv.py": "d1ec3e025330a7c7c78e1b48174ceabe3e9cdd8107e3f4d08a72ec45e2a34f22",
+    "farmacia/test_regularizacion_general.py": "a27fba75737aa07b2cba8bbf2d79a58064c3e38da4a2e00c61aaaae1a94a208b",
+    "farmacia/test_traslados.py": "7ef24bd0cba69420ee323b378104ed5a8e4f99b4395de498b1e1fe93f68cb1fc",
+    "farmacia/tests.py": "54a6460f6dae394b515f2f7c03393456da7ec36f506647b139ef2aa9a89abecf",
+    "inventario/test_organizacion.py": "6c2cde7e57c0a6e65df8d4fe595c86b3f4d451519a58e817add5bfd1b12b1a6d",
+    "inventario/tests.py": "24111ba4775a75a78661990fb80fe00bf9fc2faa921ba83f63e3cdb28a036400",
+    "requerimientos/tests.py": "9ab6c6191360e63c1b4c9b5659aef348a743c9e078be68190917369e4e9563e8",
+    "usuarios/test_catalogos.py": "1bb61ce04e6584e3b6ae12c3138ee9ddf55a2324ed6c449eae1d367694fb401e",
+    "usuarios/test_claves.py": "fcdb556b82fe87ae576ad4d5d0e3d94cd1f8c2d16844a608261a88563525fd0e",
+    "usuarios/test_desvinculacion.py": "82a8b774946ff8667516665c7441792eba9083ee9f027b3c7c1d6683a0fc2487",
+    "usuarios/test_navegacion.py": "ee613b3be5079d6d128c27a8e98a7def5290a8d2d559611d2d99bb7ddfc4a595",
+    "usuarios/test_registro.py": "0b537a0817b8f696b380b9351d5c0e650ab649e89dc6463961e62954c8858158",
+    "usuarios/tests.py": "9ab6c6191360e63c1b4c9b5659aef348a743c9e078be68190917369e4e9563e8"
+  },
+  "pruebas": [
+    {
+      "id": "core.test_admin_trazabilidad.AdminTrazabilidadTests.test_borrado_directo_y_masivo_conservan_registros_y_saldos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_admin_trazabilidad.AdminTrazabilidadTests.test_post_directo_no_crea_ni_modifica_registros",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_admin_trazabilidad.AdminTrazabilidadTests.test_superusuario_puede_consultar_sin_acciones_de_guardado_o_borrado",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_admin_consulta_sin_poder_modificar_ni_borrar_auditoria",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_borrado_masivo_de_grupos_refleja_membresias_finales_reales",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_borrar_grupo_registra_retirada_de_roles_de_sus_usuarios",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_cambio_seguro_conserva_actor_y_valores_operativos_sin_textos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_comando_fallido_guarda_origen_y_no_expone_excepcion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_consulta_de_ficha_guarda_id_seguro_sin_parametros",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_credenciales_rechazadas_marcan_tambien_solicitud_http",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_denegacion_y_ruta_inexistente_no_guardan_url_atacante",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_detalle_de_movimiento_atribuye_actor_al_ejecutar_servicio_directo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_ejecucion_interrumpida_tiene_evento_aunque_no_haya_copia_nueva",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_fallo_500_se_correlaciona_sin_imprimir_secreto",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_fallo_de_respaldo_no_deja_archivos_ni_registro",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_filtro_de_fecha_usa_dia_completo_de_chile",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_formateador_funciona_antes_de_inicializar_django",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_formato_tecnico_excluye_mensajes_excepciones_y_payloads",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_formulario_invalido_es_rechazado_sin_inventar_cambio",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_formulario_requerimiento_invalido_no_se_confunde_con_finalizado",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_funcionario_anonimo_e_inactivo_no_consultan_panel",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_guardado_parcial_solo_audita_campos_que_se_persistieron",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_login_logout_y_fallo_no_filtran_credenciales_ni_arrastran_actor",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_movimiento_de_servicio_tambien_se_audita_sin_peticion_web",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_navegacion_sigue_disponible_si_falla_persistencia_de_auditoria",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_panel_ambos_roles_filtros_invalidos_y_solo_lectura",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_password_correo_y_datos_personales_no_se_copian",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_peticion_guarda_ruta_normalizada_y_uuid_sin_parametros",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_privacidad_registra_referencia_sin_contenido_de_solicitud",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_responsable_muestra_correo_y_distingue_eventos_sin_sesion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_roles_y_permisos_m2m_se_auditan",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_rollback_no_conserva_cambio_ni_evento_completado",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaTests.test_ti_con_staff_consulta_admin_y_otro_staff_no_aunque_tenga_permiso",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_cadena_de_configuracion_validacion_habilitacion_auditada",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_cambiar_configuracion_suspendey_exige_validacion_nueva",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_csrf_configuracion_envio_y_respuesta",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_formularios_validan_requeridos_y_rutas_funcionan",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_habilitar_no_convierte_borradores_y_enviar_genera_acuse_una_vez",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_nadie_habilita_sin_configuracion_y_validacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_no_puede_responderse_a_si_mismo_ni_enviar_por_otro",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_reemplazar_designaciones_antes_de_desactivar",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_responder_verifica_identidad_y_es_definitivo_sin_cambiar_perfil",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_sin_canal_o_revision_vigente_o_confirmacion_no_envia",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_solo_admin_configura_y_solo_validador_designado_valida",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_solo_autorizados_ven_recibidas_y_nadie_ve_borradores_ajenos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_canal.CanalInstitucionalTests.test_suspender_canal_no_impide_responder_y_retirar_autorizacion_si",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_borradores_excluye_recibidas_y_no_modifica_contenidos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_constancias_actuales_no_se_incluyen_aunque_sean_antiguas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_cuentas_sin_fecha_de_baja_no_se_clasifican_por_antiguedad",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_derechos_respondidos_desde_respuesta_no_desde_creacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_importadas_o_pendientes_con_movimientos_quedan_fuera",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_informe_conserva_version_de_regla_y_fecha_de_corte",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_interfaz_guardar_simular_y_ver_informe_sin_accion_de_borrado",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_propuesta_auditada_y_control_de_revision",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_requerimientos_excluye_abiertos_y_actividad_reciente_en_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_rutas_solo_administracion_y_csrf",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_sesiones_se_cuentan_desde_vencimiento_y_no_se_borran",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_sin_plazos_no_crea_informe_ni_asume_defaults",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_conservacion.ConservacionTests.test_validacion_de_plazo_fundamento_y_categoria",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_acceso_a_privacidad_disponible_con_cambio_clave_pendiente",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_anonimos_y_csrf_y_metodos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_cambiar_rectificacion_a_acceso_limpia_campos_anteriores",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_crea_borrador_sin_constancia_y_registra_folio_e_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_doble_envio_no_duplica_ni_modifica_borrador_previo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_edita_con_historial_y_rechaza_pestana_desactualizada",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_no_admite_cambiar_clave_de_otro_formulario",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_otro_usuario_y_administrador_no_ven_ni_editan_borradores_ajenos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_paginas_invalidas_y_contenido_escapado",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_rectificacion_valida_no_modifica_cuenta",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_solicitante_estado_y_revision_no_se_toman_de_campos_inyectados",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_derechos.DerechosUsuarioTests.test_valida_campos_y_no_admite_otros_derechos_ni_textos_excesivos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_errores.ErroresAccesoTests.test_enlaces_protegidos_de_varios_modulos_muestran_pagina_sin_cambiar_permisos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_errores.ErroresAccesoTests.test_json_se_conserva_y_405_mantiene_metodos_permitidos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_errores.ErroresAccesoTests.test_pagina_500_no_necesita_base_de_datos_ni_muestra_excepcion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_errores.ErroresAccesoTests.test_post_sin_permiso_muestra_aviso_y_no_crea_registros",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_errores.ErroresAccesoTests.test_recurso_inexistente_y_url_invalida_muestran_404_incluso_con_debug",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_errores.ErroresAccesoTests.test_respuestas_forbidden_y_excepciones_no_exponen_detalles",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_errores.ErroresAccesoTests.test_usuario_sin_sesion_conserva_redireccion_a_login",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_errores.ErroresAccesoTests.test_usuario_sin_staff_no_recibe_formulario_de_admin_al_forzar_el_enlace",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_errores.ErroresAccesoTests.test_volver_atras_acepta_solo_paginas_internas_y_evade_bucle",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_politica_respaldos.PoliticaRespaldosTests.test_definicion_parcial_muestra_pendientes_y_cuenta_desactivada",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_politica_respaldos.PoliticaRespaldosTests.test_dia_y_hora_se_conservan_al_guardar_frecuencia_diaria_o_manual",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_politica_respaldos.PoliticaRespaldosTests.test_exige_hora_dia_semanal_y_plan_si_misma_ubicacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_politica_respaldos.PoliticaRespaldosTests.test_get_no_crea_politica_y_usuario_comun_no_accede",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_politica_respaldos.PoliticaRespaldosTests.test_guardado_revalida_cuenta_desactivada_despues_del_formulario",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_politica_respaldos.PoliticaRespaldosTests.test_no_permite_sobrescribir_desde_pestana_antigua",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_politica_respaldos.PoliticaRespaldosTests.test_post_requiere_csrf",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_politica_respaldos.PoliticaRespaldosTests.test_rechaza_custodios_iguales_inactivos_y_valores_fuera_de_rango",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_politica_respaldos.PoliticaRespaldosTests.test_tecnico_guarda_definicion_con_historial_sin_ejecutar_tareas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.ConsultaConstanciasTests.test_administrador_tecnico_y_superusuario_ven_constancias_en_la_misma_pagina",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.ConsultaConstanciasTests.test_anonimo_funcionario_y_staff_no_reciben_datos_aunque_fuercen_parametros",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.ConsultaConstanciasTests.test_apartado_muestra_estado_vacio",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.ConsultaConstanciasTests.test_paginacion_incluye_versiones_anteriores_y_admite_pagina_invalida",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.PrivacidadTests.test_aviso_publico_no_registra_lectura_y_ofrece_inicio_sesion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.PrivacidadTests.test_confirmacion_autenticada_guarda_copia_y_no_duplica_ni_cambia_fecha",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.PrivacidadTests.test_cualquier_usuario_sin_rol_puede_consultar_sin_confirmar",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.PrivacidadTests.test_login_ofrece_enlace_publico",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.PrivacidadTests.test_no_admite_confirmacion_anonima_get_ni_sin_csrf",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.PrivacidadTests.test_no_puede_registrar_por_otro_usuario_ni_ver_su_constancia",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.PrivacidadTests.test_rechaza_confirmacion_sin_casilla_o_de_otra_version",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_privacidad.PrivacidadTests.test_usuario_con_cambio_clave_pendiente_puede_leer_y_confirmar",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_activacion_registra_solicitud_aunque_el_ejecutor_pierda_senal",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_bloqueo_exclusivo_e_interrupcion_no_se_presenta_como_exito",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_bloqueo_mysql_se_libera_incluso_ante_error",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_cambiar_politica_suspende_y_deja_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_cambio_de_hora_hora_inexistente_y_hora_repetida",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_custodio_inactivo_impide_ejecutar_y_actualiza_diagnostico",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_ejecuta_una_vez_por_turno_y_no_acumula_copias_perdidas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_fallo_registrado_sin_exponer_excepciones_ni_reintentar",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_horarios_diarios_semanales_y_cada_doce_horas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_manual_informa_bloqueo_en_el_mismo_formulario",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_no_activa_politica_parcial_ni_revision_antigua",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_permisos_csrf_y_confirmacion_en_panel",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_solicitud_sin_ejecutor_no_se_muestra_como_operativa",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_suspendida_sin_clave_y_otro_ejecutor_no_generan_copias",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_programacion_respaldos.ProgramacionRespaldosTests.test_turnos_anteriores_a_activacion_no_se_ejecutan",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_almacenamiento_publico_y_permisos_inseguros_rechazados",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_cifrado_autenticado_y_clave_no_se_reemplaza",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_cliente_docker_solo_monta_credenciales_temporales_y_exige_tls",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_copia_alterada_ausente_o_enlazada_no_se_descarga",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_copia_alterada_no_se_importa_y_registra_fallo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_copia_en_stream_sin_sql_o_credenciales_persistentes",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_descarga_cifrada_con_manifiesto_y_historial_para_tecnico",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_descarga_requiere_csrf",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_fallo_o_volcado_incompleto_no_deja_copia_parcial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_manifiesto_alterado_rechazado",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_no_declara_exito_si_no_se_retira_el_contenedor_de_restauracion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_panel_destaca_ultima_copia_y_pagina_anteriores_sin_repetirla",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_panel_solo_administradores_no_expone_archivos_ni_clave",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_prueba_se_aisla_y_registra_importacion_y_recuentos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_recuentos_incorrectos_no_marcan_copia_verificada",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_tls_obligatorio_y_secretos_fuera_de_argumentos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_respaldos.RespaldosTests.test_usuario_comun_no_puede_descargar_ni_ver_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_responsable_privacidad.ResponsablePrivacidadTests.test_administrador_asigna_y_cambia_con_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_responsable_privacidad.ResponsablePrivacidadTests.test_debe_cambiar_responsable_antes_de_desactivarlo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_responsable_privacidad.ResponsablePrivacidadTests.test_get_no_modifica_y_csrf_es_obligatorio",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_responsable_privacidad.ResponsablePrivacidadTests.test_publico_no_recibe_asignacion_ni_datos_internos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_responsable_privacidad.ResponsablePrivacidadTests.test_rechaza_inactivos_falta_motivo_y_revision_obsoleta",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_responsable_privacidad.ResponsablePrivacidadTests.test_tecnico_y_funcionario_solo_ven_actual_sin_formulario_ni_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu01_bloqueo_al_tercer_intento_y_configuracion_quince_minutos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu01_login_valido_invalido_y_cierre_de_sesion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu02_listado_propio_y_detalle_ajeno_rechazado",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu03_hu04_creacion_con_autoria_estado_e_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu05_panel_segun_rol",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu06_segundo_tecnico_no_reasigna_solicitud_ya_tomada",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu07_transicion_fuera_de_orden_no_modifica_estado",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu07_transiciones_validas_solucion_e_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu08_alta_articulo_y_codigo_duplicado_rechazado",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu17_pdf_farmacia_rechaza_funcionario_y_anonimo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_trazabilidad.HistoriasBaseTests.test_hu17_pdf_real_respeta_fecha_y_ubicacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_cambios_desde_revision_o_usuario_no_admin_impiden_modificar",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_consolida_por_lote_preserva_total_ingresos_y_registra_origenes",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_desbordamiento_y_lote_vencido_bloquean_toda_la_operacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_fallo_durante_centralizacion_revierte_todos_los_cambios",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_no_duplica_al_repetir_ni_modifica_plan_de_consulta",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_si_no_se_puede_respaldar_no_se_modifica_stock",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_centralizacion.CentralizacionFarmaciaTests.test_unidad_desconocida_se_conserva_y_queda_para_revision",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_acepta_coma_utf8_sin_bom_y_campos_entre_comillas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_acepta_encabezados_con_espacios_y_mayusculas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_archivos_sin_datos_o_encabezados_invalidos_se_rechazan",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_caducidad_y_propietario_de_la_vista_previa",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_codigo_existente_en_inventario_no_se_sobrescribe",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_codigos_repetidos_en_csv_marcan_ambas_filas_y_bloquean_toda_la_carga",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_columna_de_stock_no_se_ignora_silenciosamente",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_columnas_opcionales_pueden_omitirse",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_confirmar_crea_catalogo_y_auditoria_sin_tocar_existencias",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_datos_invalidos_reportan_error_por_fila",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_doble_confirmacion_es_idempotente_y_recargar_archivo_no_duplica",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_error_a_mitad_de_carga_revierte_todos_los_registros",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_fila_con_columnas_de_mas_no_puede_importarse",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_flujo_web_descarga_subida_revision_y_confirmacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_limites_de_tamano_y_cantidad",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_permisos_y_extension_del_archivo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_revalida_si_aparece_un_codigo_antes_de_confirmar",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_vista_previa_con_error_oculta_confirmacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_importacion.ImportacionMedicamentosTests.test_vista_previa_no_crea_medicamentos_ni_stock",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.ImportacionParcialTests.test_conflictos_excluyen_todas_las_filas_del_grupo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.ImportacionParcialTests.test_corrige_solo_omitidas_en_otra_carga",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.ImportacionParcialTests.test_error_en_subconjunto_revierte_todo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.ImportacionParcialTests.test_filtrar_errores_no_cambia_el_resumen_ni_el_token",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.ImportacionParcialTests.test_importa_solo_validas_audita_y_no_duplica_al_reintentar",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.ImportacionParcialTests.test_no_importa_filas_antes_invalidas_sin_revisarlas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.ImportacionParcialTests.test_no_permite_parcial_sin_revision_ni_importar_cero_validas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.ImportacionParcialTests.test_reporte_preserva_errores_auditoria_y_escapa_formulas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.ImportacionParcialTests.test_si_cambia_la_validacion_exige_nueva_confirmacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.ImportacionParcialTests.test_web_exige_checkbox_revision_y_rechaza_token_de_otra_carga",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_catalogo_antiguo_con_stock_sin_unidad_requiere_verificacion_previa",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_compara_ids_y_minimos_como_numeros_y_no_como_texto",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_conserva_datos_historicos_aunque_el_catalogo_cambie",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_datos_inconsistentes_del_mismo_codigo_o_lote_en_csv_son_errores",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_duplicado_dentro_del_archivo_bloquea_la_carga_completa",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_error_a_mitad_de_recepciones_revierte_catalogo_lotes_y_stock",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_flujo_web_muestra_vencimientos_y_permita_consultar_la_carga_en_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_misma_recepcion_csv_y_manual_no_se_pueden_duplicar",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_no_acepta_cambiar_datos_de_medicamento_unidad_o_vencimiento_de_lote",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_nueva_guia_suma_existencias_sin_modificar_la_ficha",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_otro_archivo_con_la_misma_recepcion_no_duplica_stock",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_plantilla_incluye_trazabilidad_y_rechaza_archivo_antiguo_sin_lote",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_registra_catalogo_lote_stock_y_respaldo_en_la_misma_carga",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_valida_fechas_ubicacion_cantidad_unidad_y_documento",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RecepcionCSVTests.test_varios_lotes_y_documentos_reutilizan_el_mismo_medicamento_en_bodega",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_campos_invalidos_no_crean_datos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_codigo_existente_no_modifica_ficha_ni_duplica_stock",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_editar_ficha_no_genera_recepcion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_error_al_recibir_revierte_alta_completa",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_formulario_incluye_datos_de_csv_y_ubicaciones_activas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_recepcion_csv.RegistroManualMedicamentoTests.test_registro_manual_crea_ficha_lote_stock_y_movimiento",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_error_intermedio_revierte_movimientos_saldos_y_eliminaciones",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_formulario_general_no_permite_crear_otro_medicamento_huerfano",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_pendiente_desaparece_de_general_y_se_consulta_desde_farmacia",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_plan_modificado_y_usuario_sin_permiso_no_modifican_registros",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_retira_solo_vacios_y_conserva_saldos_en_pendientes_sin_sumar_a_farmacia",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_segunda_ejecucion_no_elimina_historial_ni_duplica_pendientes",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_regularizacion_general.RegularizacionGeneralTests.test_sin_respaldo_no_se_aplica_y_la_consulta_requiere_rol_de_farmacia",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.RecepcionCentralTests.test_alta_manual_ignora_destino_manipulado_y_recibe_en_central",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.RecepcionCentralTests.test_central_renombrada_conserva_configuracion_y_no_se_duplican_ubicaciones",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.RecepcionCentralTests.test_csv_no_redirige_silenciosamente_otro_destino",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.RecepcionCentralTests.test_entrada_existente_no_permite_cambiar_el_destino_por_post",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.RecepcionCentralTests.test_formularios_muestran_destino_fijo_y_servicio_rechaza_recepcion_directa_a_anexo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.RecepcionCentralTests.test_migracion_reutiliza_bodega_existente_sin_duplicar_ni_mover_stock",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.TrasladosFarmaciaTests.test_busqueda_no_ofrece_lotes_sin_saldo_vencidos_o_inactivos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.TrasladosFarmaciaTests.test_cantidad_invalida_insuficiente_y_overflow_no_modifican_saldos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.TrasladosFarmaciaTests.test_central_inactiva_bloquea_operacion_y_no_pierde_stock",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.TrasladosFarmaciaTests.test_destino_igual_o_inactivo_y_lote_vencido_rechazados",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.TrasladosFarmaciaTests.test_fallo_despues_de_descontar_revierte_stock_y_movimiento",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.TrasladosFarmaciaTests.test_flujo_web_doble_post_incluso_al_vaciar_bodega",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.TrasladosFarmaciaTests.test_lote_o_medicamento_inactivo_y_unidad_desconocida_rechazados",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.TrasladosFarmaciaTests.test_pantalla_muestra_stock_en_selector_y_saldos_por_anexo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.TrasladosFarmaciaTests.test_reintento_identico_no_duplica_y_cambiar_datos_exige_nueva_solicitud",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.test_traslados.TrasladosFarmaciaTests.test_traslada_mismo_lote_y_preserva_total_respaldo_y_copias_historicas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.EntradaLotesExistentesTests.test_entrada_desde_fila_precarga_medicamento_destino_y_lote_correcto",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.EntradaLotesExistentesTests.test_fecha_enviada_por_cliente_no_modifica_la_del_lote",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.EntradaLotesExistentesTests.test_lote_de_otro_medicamento_es_rechazado",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.EntradaLotesExistentesTests.test_lotes_vencidos_o_inactivos_no_son_seleccionables",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.EntradaLotesExistentesTests.test_pantalla_no_pide_vencimiento_y_preselecciona_lote_unico",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.EntradaLotesExistentesTests.test_sin_lotes_muestra_aviso_y_no_crea_un_lote",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.EntradaLotesExistentesTests.test_unico_lote_se_carga_sin_fecha_ni_numero_escritos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.EntradaLotesExistentesTests.test_varios_lotes_exigen_elegir_y_guardan_el_correspondiente",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_busca_por_nombre_principio_y_codigo_sin_duplicar_saldos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_estado_y_existencias_incluyen_medicamentos_sin_registros",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_fila_vencida_no_ofrece_registrar_entrada",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_filtros_invalidos_muestran_error_y_no_amplian_resultados",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_historial_filtra_por_usuario_responsable",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_historial_filtra_tipo_ubicacion_y_fechas_inclusivas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_movimientos_respetan_ubicacion_y_busqueda",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_navegacion_conserva_busqueda_y_ubicacion_sin_fechas_del_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_paginacion_y_enlaces_conservan_filtros",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_responsable_invalido_no_amplia_resultados_del_historial",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_ubicacion_filtra_stock_catalogo_panel_y_detalle",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_ubicacion_y_vencimiento_deben_coincidir_en_la_misma_fila",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.FiltrosFarmaciaTests.test_unidades_utilizables_excluyen_lotes_y_ubicaciones_inactivos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.PermisosFarmaciaTests.test_anonimo_redirigido_al_login",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.PermisosFarmaciaTests.test_encargado_puede_registrar_entrada_por_post",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.PermisosFarmaciaTests.test_otros_roles_no_pueden_acceder_ni_publicar_directamente",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.PermisosFarmaciaTests.test_roles_acumulados_conservan_acceso_a_farmacia",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.PermisosFarmaciaTests.test_roles_autorizados_acceden_a_todas_las_paginas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.PermisosFarmaciaTests.test_servicio_permite_ambos_roles_y_superusuario",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.PermisosFarmaciaTests.test_servicio_rechaza_otros_roles_y_no_crea_stock",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.PermisosFarmaciaTests.test_usuario_inactivo_no_puede_usar_servicio",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.SalidasFarmaciaTests.test_cantidad_cero_negativa_o_superior_al_stock_no_modifica_saldos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.SalidasFarmaciaTests.test_entrega_a_paciente_descuenta_stock_y_guarda_folio_y_destinatario_opcional",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.SalidasFarmaciaTests.test_error_al_crear_detalle_revierte_stock_y_movimiento",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.SalidasFarmaciaTests.test_formulario_paciente_muestra_destinatario_opcional",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "farmacia.tests.SalidasFarmaciaTests.test_reintento_con_misma_solicitud_no_descuenta_dos_veces",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.test_organizacion.OrganizacionInventarioTests.test_botones_y_formularios_accesibles",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.test_organizacion.OrganizacionInventarioTests.test_crea_departamento_y_ubicacion_activos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.test_organizacion.OrganizacionInventarioTests.test_protege_consulta_y_creacion_segun_rol",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.test_organizacion.OrganizacionInventarioTests.test_rechaza_duplicados_y_tipo_invalido",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.SeparacionFarmaciaTests.test_articulos_comunes_siguen_permitiendo_entrada_y_salida",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.SeparacionFarmaciaTests.test_edicion_general_no_permite_modificar_medicamentos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.SeparacionFarmaciaTests.test_farmacia_solo_actualiza_existencias_por_lote",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.SeparacionFarmaciaTests.test_formularios_rechazan_medicamentos_incluso_por_post",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.SeparacionFarmaciaTests.test_panel_separa_saldos_y_advierte_existencias_antiguas",
+      "resultado": "ERROR",
+      "detalle": "Traceback (most recent call last):\n  File \"/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/inventario/tests.py\", line 111, in test_panel_separa_saldos_y_advierte_existencias_antiguas\n    self.assertEqual(response.context[\"total_articulos\"], 1)\n                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/Users/carlosmoyariquelme/Developer/SIGRI-Version final /CESFAM-SAN-PEDRO-main/.venv/lib/python3.12/site-packages/django/test/utils.py\", line 84, in __getitem__\n    raise KeyError(key)\nKeyError: 'total_articulos'\n"
+    },
+    {
+      "id": "inventario.tests.SeparacionFarmaciaTests.test_servicios_rechazan_medicamentos_sin_modificar_saldos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_acciones_precargan_articulo_y_ubicacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_ajuste_negativo_respeta_saldo_y_suma_funciona_sin_stock_previo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_busqueda_por_codigo_con_ubicacion_y_categoria",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_catalogo_busqueda_estado_y_paginacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_confirmacion_salida_muestra_saldo_real",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_filtros_invalidos_no_amplian_resultados",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_funcionario_no_puede_consultar_ni_modificar_inventario",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_historial_filtra_nombre_codigo_origen_destino_tipo_y_responsable",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_historial_incluye_todo_el_dia_segun_zona_local",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_salida_excesiva_muestra_error_y_no_descuenta",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_salida_no_ofrece_articulos_sin_existencias_en_origen",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_stock_bajo_excluye_agotados_en_panel_consulta_y_modelo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_transferencia_a_misma_ubicacion_no_genera_movimiento",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "inventario.tests.UsabilidadInventarioTests.test_transferencia_actualiza_ambos_saldos_y_muestra_confirmacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_catalogos.CatalogosAdministracionTests.test_crud_de_los_tres_catalogos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_catalogos.CatalogosAdministracionTests.test_desactivar_categoria_en_uso_y_reactivar",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_catalogos.CatalogosAdministracionTests.test_desactivar_conserva_departamento_y_ubicacion_de_usuario",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_catalogos.CatalogosAdministracionTests.test_filtros_y_nombres_duplicados",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_catalogos.CatalogosAdministracionTests.test_historial_tiene_pestana_activa_y_navegacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_catalogos.CatalogosAdministracionTests.test_pestanas_en_administracion_y_usuarios",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_catalogos.CatalogosAdministracionTests.test_relacion_uno_a_uno_se_muestra_como_registro_en_uso",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_catalogos.CatalogosAdministracionTests.test_solo_administradores_y_sin_cambios_por_get",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_catalogos.CatalogosAdministracionTests.test_ubicacion_con_stock_conserva_saldos",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_alta_con_clave_fuerte_hash_y_cambio_obligatorio",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_alta_google_conserva_clave_inutilizable",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_autorizacion_vencida_o_sin_casilla_no_habilita_clave_debil",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_cambio_definitivo_valida_actual_fortaleza_y_diferencia",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_csrf_en_creacion_cambio_y_restablecimiento",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_debil_requiere_revision_y_confirmacion_sin_mostrar_clave",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_editar_usuario_no_modifica_clave",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_forzado_bloquea_modulos_post_y_rutas_alternativas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_login_con_clave_temporal_exige_cambio",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_no_administrador_no_crea_ni_restablece",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_no_autoriza_clave_vacia_o_confirmacion_distinta",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_reset_habilita_clave_local_para_cuenta_google_sin_cambiar_roles",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_restablecimiento_debil_y_revocacion_de_sesion_anterior",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_token_no_sirve_para_otra_clave_usuario_o_administrador",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_claves.ClavesUsuarioTests.test_usuarios_google_sin_clave_reciben_indicacion_para_habilitarla",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_baja_reasigna_abiertas_sin_cambiar_estado_solucion_ni_autoria",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_baja_revoca_todas_las_sesiones_incluso_despues_de_reactivar",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_edicion_no_permite_saltar_desvinculacion_ni_retirar_rol_con_pendientes",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_funcionario_asignado_por_error_no_puede_modificar_solicitudes",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_no_se_puede_desactivar_dos_veces",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_otro_rol_no_puede_desactivar_ni_forzar_reasignacion",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_panel_y_urls_restringen_detalle_a_responsable_o_administrador",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_pantalla_get_solo_revisa_y_post_requiere_confirmacion_y_csrf",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_reemplazo_invalido_no_realiza_cambios_parciales",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_sin_pendientes_permite_baja_sin_reemplazo",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_desvinculacion.DesvinculacionTests.test_tecnico_puede_tomar_pendiente_y_entonces_ver_detalle",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_navegacion.MenuTecnicoTests.test_enlaces_tecnicos_aparecen_una_sola_vez_segun_roles",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_registro.RegistroCerradoTests.test_cuenta_autorizada_conserva_inicio_de_sesion_local",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_registro.RegistroCerradoTests.test_google_sigue_vinculando_solo_cuentas_autorizadas",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_registro.RegistroCerradoTests.test_registro_publico_no_ofrece_formulario_ni_crea_cuenta",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "config.tests.CookiesSegurasTests.test_cookies_segun_entorno",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaAtomicidadTests.test_fallo_auditoria_revierte_creacion_catalogo_en_autocommit_real",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "core.test_auditoria.AuditoriaAtomicidadTests.test_fallo_del_diagnostico_no_convierte_un_cambio_confirmado_en_error",
+      "resultado": "APROBADA"
+    },
+    {
+      "id": "usuarios.test_catalogos.CatalogosAtomicidadTests.test_error_de_auditoria_no_guarda_categoria",
+      "resultado": "APROBADA"
+    }
+  ]
+}
